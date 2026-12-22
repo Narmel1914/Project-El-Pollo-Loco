@@ -1,0 +1,21 @@
+/* Smartphone */
+@media screen and (max-width: 720px) {
+    h1 {
+        font-size: 32px;
+    }
+    #gameCanvas {
+        width: 100%;
+
+      
+    }
+}
+
+@Media screen and (max-width: 480px) {
+    h1 {
+        font-size: 32px;
+    }
+    #gameCanvas {
+        height: 100vh;
+        width: 100%;
+    }
+}
