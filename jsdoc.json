@@ -1,0 +1,11 @@
+{ "source": { 
+
+"include": ["models/keyboard.class.js"] 
+
+}, "opts": { 
+
+"destination": "./out" 
+
+} 
+
+}
