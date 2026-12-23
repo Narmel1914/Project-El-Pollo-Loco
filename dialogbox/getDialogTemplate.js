@@ -8,7 +8,7 @@ function getDialogTemplate() {
                     <button id="button-credits"> Impressung </button>
             </div>
             <div class="close_dialog">
-                <button type="button" class="btn_close" id="btn_close" aria-label="Close">Return</button>
+                <button type="button" class="btn_close" id="btn_close" aria-label="Close" >Return</button>
             </div>
         </div>
     `;
