@@ -1,15 +1,18 @@
-let canvas;
+let gameCanvas;
 let worldObject;
 
 let keyboard = new KeyboardObject();
 
 let movableObject = new MovableObject();
 
-// cette  fonction est la toute première a etre appelée lorsque la page est chargée
-function init() {
 
-    canvas = document.getElementById("gameCanvas"); // Get the canvas element from the HTML document
-    worldObject = new WorldObject(canvas, keyboard); // Create a new instance of WorldObject and pass the canvas und keyboord as an argument
+function init(gameCanvas) {
+
+    if (!gameCanvas) {
+        console.error("Game Canvas not found.");
+        return;
+    }
+    worldObject = new WorldObject(gameCanvas, keyboard); // Create a new instance of WorldObject and pass the canvas und keyboord as an argument
 
 }
 // Google info: javascript keypress eventLISTENER

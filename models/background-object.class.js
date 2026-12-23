@@ -4,18 +4,24 @@
  *
  * @class BackgroundObject
  * @typedef {BackgroundObject}
- * @extends {MovableObject}
+ * @extends {MovableObject} - Parent class for mobile objects
  */
 class BackgroundObject extends MovableObject {
-    constructor(imgPath, x, y) {
 
+    /**
+     * Creates an instance of BackgroundObject.
+     *
+     * @constructor
+     * @param {string} imgPath 
+     * @param {number} x x-coordinates of the object on the canvas
+     * @param {number} y y-coordinates of the object on the canvas
+     */
+    constructor(imgPath, x, y) {
         super().loadImage(imgPath);
         this.width = 720;
         this.height = 400; // 480
         this.x = x;
-        this.y = y ?? 480 - this.height; // Optimisation de la taille de notre image = hauteurCanvas - hauteImageObject=480-400
-        // ?? est l’opérateur de coalescence des valeurs nulles. Dans this.y = y ?? 480 - this.height,
-        //  il utilise y sauf si y vaut null ou undefined; dans ce cas, il prend 480 - this.height.
+        this.y = y ?? 480 - this.height;
 
     }
 

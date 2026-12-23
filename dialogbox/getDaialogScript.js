@@ -46,6 +46,10 @@ function closeDialog() {
         return;
     }
 
+
+    if (gameHasStarted) {
+        return;
+    }
     dialog.close();
     startButton.hidden = false;
     optionsButton.hidden = false;

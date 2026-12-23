@@ -1,31 +1,56 @@
-#canvas.game-started {
-  background-image: none;
-  background-color: #000;
+.dialog-pollo-loco {
+  position: absolute;
+  inset: 0;
+  transform: none;
+
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  overflow: hidden;
+  z-index: 1;
+
+  display: none;
+  align-items: center;
 }
 
-.options-start {
-  width: min(100%, 720px);
-  aspect-ratio: 3 / 2;
+#dialog .options-start {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
   overflow: hidden;
 
-  border-radius: 20px;
-  background-color: #000;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
+  border: 0;
+  border-radius: inherit;
+  background: #000;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
 }
 
-/* Le canvas du template remplit le conteneur */
-#dialog .options-start canvas {
+#dialog .options-start #game-canvas {
   display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
   border-radius: inherit;
+  background: #000;
   background-image: none;
-  background-color: #000;
+}
+
+.dialog-pollo-loco[open] {
+  display: flex;
 }
 
 @media (max-width: 480px) {
-  .options-start {
-    width: 90vw;
-    max-width: 720px;
+  #dialog .options-start #game-canvas {
+    width: 100%;
+    height: 100%;
   }
 }
