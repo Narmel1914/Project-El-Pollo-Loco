@@ -74,6 +74,7 @@ function isDialogOrOptionButton() {
 
 function isOptionModal(event) {
     const optionsModal = dialog.querySelector("#options-modal");
+    const optionsButton = document.getElementById("option-game");
     if (optionsModal === null) {
         return;
     }
