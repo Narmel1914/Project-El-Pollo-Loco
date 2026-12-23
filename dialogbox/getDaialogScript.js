@@ -4,25 +4,37 @@ function openDialog() {
     const optionsButton = document.getElementById("option-game");
 
     if (!dialog || !startButton || !optionsButton) {
-        console.error("Un élément du menu est introuvable.");
+        console.error("Element Not Found.");
         return;
     }
 
-    dialog.innerHTML = getDialogTemplate();
-
-    const closeButton = dialog.querySelector("#btn_close");
-
-    if (!closeButton) {
-        console.error("Le bouton Return est introuvable.");
-        return;
-    }
-
-    closeButton.addEventListener("click", closeDialog);
-
+    showOptionsDialog();
     startButton.hidden = true;
     optionsButton.hidden = true;
     dialog.show();
 }
+
+function showOptionsDialog() {
+    const dialog = document.getElementById("dialog");
+    dialog.innerHTML = getDialogTemplate();
+
+    const impressumButton = dialog.querySelector("#button-credits");
+    const returnButton = dialog.querySelector("#btn_close");
+
+    if (!impressumButton || !returnButton) {
+        console.error(" Not found");
+        return;
+    }
+
+    impressumButton.addEventListener("click", function (event) {
+        event.stopPropagation();
+        openImpressum();
+    });
+
+    returnButton.addEventListener("click", closeDialog);
+}
+
+
 
 function closeDialog() {
     const dialog = document.getElementById("dialog");
@@ -30,7 +42,7 @@ function closeDialog() {
     const optionsButton = document.getElementById("option-game");
 
     if (!dialog || !startButton || !optionsButton) {
-        console.error("Un élément du menu est introuvable.");
+        console.error("Element Not Found.");
         return;
     }
 
@@ -39,8 +51,8 @@ function closeDialog() {
     optionsButton.hidden = false;
 }
 
-const gameContainer = document.querySelector(".game-container");
 
+const gameContainer = document.querySelector(".game-container");
 if (gameContainer) {
     gameContainer.addEventListener("click", function (event) {
         const dialog = document.getElementById("dialog");

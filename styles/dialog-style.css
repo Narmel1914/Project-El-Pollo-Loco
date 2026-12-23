@@ -1,5 +1,9 @@
 .game-container {
   position: relative;
+  border-radius: 30px;
+  width: min(100%, 720px);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
 }
 
 .dialog-pollo-loco {

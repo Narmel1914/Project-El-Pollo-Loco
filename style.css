@@ -35,11 +35,7 @@ h1 {
   background-position: center;
   display: block;
 }
-.game-container {
-  position: relative;
-  width: min(100%, 720px);
-  aspect-ratio: 3 / 2;
-}
+
 .nav-bar {
   position: absolute;
   inset: 0;
