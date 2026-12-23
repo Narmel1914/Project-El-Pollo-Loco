@@ -14,10 +14,11 @@
   border-radius: inherit;
   background: transparent;
   overflow: hidden;
-  z-index: 1;
+  z-index: 3;
 
   display: none;
   align-items: center;
+  justify-content: center;
 }
 
 #dialog .options-start {
