@@ -1,0 +1,31 @@
+#canvas.game-started {
+  background-image: none;
+  background-color: #000;
+}
+
+.options-start {
+  width: min(100%, 720px);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+
+  border-radius: 20px;
+  background-color: #000;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
+}
+
+/* Le canvas du template remplit le conteneur */
+#dialog .options-start canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background-image: none;
+  background-color: #000;
+}
+
+@media (max-width: 480px) {
+  .options-start {
+    width: 90vw;
+    max-width: 720px;
+  }
+}

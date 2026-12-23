@@ -1,6 +1,6 @@
 function getDialogTemplate() {
     return /*html*/`
-        <div class="options-modal" id="options-modal" style="background-color: yellow}">
+        <div class="options-modal" id="options-modal" >
             <div class="dialog-content">
                     <button id="start-button-options"> New Start</button>
                     <button id="button-control"> Setting </button>

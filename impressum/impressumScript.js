@@ -2,7 +2,7 @@ function openImpressum() {
     const dialog = document.getElementById("dialog");
 
     if (!dialog) {
-        console.error("Le dialogue est introuvable.");
+        console.error("Dialog not found");
         return;
     }
 
@@ -11,7 +11,7 @@ function openImpressum() {
     const closeButton = dialog.querySelector("#close-impressum");
 
     if (!closeButton) {
-        console.error("Le bouton X est introuvable.");
+        console.error("X not founded.");
         return;
     }
 
