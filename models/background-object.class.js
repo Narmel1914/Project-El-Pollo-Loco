@@ -19,7 +19,7 @@ class BackgroundObject extends MovableObject {
     constructor(imgPath, x, y) {
         super().loadImage(imgPath);
         this.width = 720;
-        this.height = 400; // 480
+        this.height = 480; // 480
         this.x = x;
         this.y = y ?? 480 - this.height;
 

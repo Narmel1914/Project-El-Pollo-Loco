@@ -11,13 +11,18 @@ class WorldObject {
     lastHit = 0;
     healthBarObject;
     coinBarObject;
+    bottleBarObject;
     throwwableObject = [new ThrowableObject()];
     salsaBottles;
+
+    coinCount = 0;
+    bottleCount = 0;
+
     //chickenContactSound = new Audio("audio/chicken-hit.mp3");
-
-
-
     ctx;
+
+
+
     /**
      * Creates an instance of WorldObject.
      * //we can pass more parameters to the constructor if needed here,
@@ -32,6 +37,21 @@ class WorldObject {
         this.keyboard = keyboard; // conservation de la reference keyboard
         this.renderer = new WorldRenderer(this);
         this.healthBarObject = new StatusHealthBarObject(this.characterObject);
+        this.coinBarObject = new StatusCoinBarObject(this.characterObject);
+        this.bottleBarObject = new StatusBootleBarObject(this.characterObject);
+
+        const left = 10;
+        this.healthBarObject.x = left;
+        this.coinBarObject.x = left;
+        this.bottleBarObject.x = left;
+
+        this.totalCoins = this.level.collectibles.filter(
+            item => item instanceof CoinObject
+        ).length;
+        this.totalBottles = this.level.collectibles.filter(
+            item => item instanceof SalsaBottleObject
+        ).length;
+
         this.setMoreCloud();
         this.setChickenStartPositions()
         this.setWorld();
@@ -44,7 +64,10 @@ class WorldObject {
     setWorld() {
         this.characterObject.worldObject = this;
     }
-
+    /**
+    * Draws the game elements on the canvas.
+    *
+    */
     draw() {
         try {
             // Toujours initialer le contexte: clearRect() Method JS
@@ -56,10 +79,14 @@ class WorldObject {
             this.checkStompCollisions();
 
 
-            this.checkChickenContactCollisions();
+            this.checkEnemyContactCollisions();
+            this.checkCollectibles();
             this.renderer.drawBackgrounds();
 
             this.renderer.addToMap(this.healthBarObject, 0);
+            this.renderer.addToMap(this.coinBarObject, 0);
+            this.renderer.addToMap(this.bottleBarObject, 0);
+
             this.renderer.addToMap(this.characterObject);
 
             this.renderer.addObjectsToMap(this.throwwableObject);
@@ -90,36 +117,25 @@ class WorldObject {
         }
     }
 
+
     checkStompCollisions() {
         const player = this.characterObject;
 
-
-        if (player.speedY >= 0) return;
-
-        const previousBottom = player.previousY + player.height;
-        const currentBottom = player.y + player.height;
-
-        this.checkChickenStompedEnemies(player, previousBottom, currentBottom);
-    }
-
-    checkChickenStompedEnemies(player, previousBottom, currentBottom) {
         for (const enemy of this.level.enemyObject) {
-            if (!(enemy instanceof Chicken)) continue;
+            const isChicken =
+                enemy instanceof Chicken || enemy instanceof ChickenSmall;
 
-            const overlapsX =
-                player.x + player.width > enemy.x &&
-                player.x < enemy.x + enemy.width;
+            if (!isChicken || enemy.isDead()) {
+                continue;
+            }
 
-            const landsOnTop =
-                previousBottom <= enemy.y &&
-                currentBottom >= enemy.y;
-
-            if (overlapsX && landsOnTop) {
+            if (player.isLandingOn(enemy)) {
                 this.handleStompCollision(player, enemy);
                 break;
             }
         }
     }
+
 
     handleStompCollision(player, enemy) {
         if (enemy.isDead()) {
@@ -138,41 +154,82 @@ class WorldObject {
     }
 
 
-
-    checkChickenContactCollisions() {
+    checkEnemyContactCollisions() {
         const player = this.characterObject;
-        if (player.energy <= 0) return;
+
+        if (player.isDead()) {
+            return;
+        }
 
         const now = Date.now();
 
-        this.level.enemyObject.forEach(chicken => {
-            if (!(chicken instanceof Chicken)) return;
-            if (!this.isTouchingChicken(player, chicken)) return;
-            if (now - this.lastChickenDamageAt < 200) return;
+        for (const enemy of this.level.enemyObject) {
+            const isChicken =
+                enemy instanceof Chicken || enemy instanceof ChickenSmall;
 
-            player.energy = this.hit(player);
+            if (!isChicken || enemy.isDead()) {
+                continue;
+            }
 
+            if (!player.isCollidingWith(enemy)) {
+                continue;
+            }
+
+            if (now - this.lastChickenDamageAt < 200) {
+                continue;
+            }
+
+            this.hit(player);
             this.lastChickenDamageAt = now;
-            //console.log("Player und  Enemy :", player.energy);
-            this.healthBarObject.setPercentage(player.energy)
-        });
-    }
-
-    isTouchingChicken(player, chicken) {
-        return (
-            player.x < chicken.x + chicken.width &&
-            player.x + player.width > chicken.x &&
-            player.y < chicken.y + chicken.height &&
-            player.y + player.height > chicken.y
-        );
-    }
-
-    hit(playerParam) {
-        if (playerParam.energy <= 0) return 0;
-        else {
-            this.lastHit = new Date().getTime(); //sauvergarde du temps en nombre
+            this.healthBarObject.setPercentage(player.energy);
         }
-        return Math.max(0, playerParam.energy - 5);
+    }
+
+
+
+    hit(player) {
+        if (player.isDead()) {
+            return 0;
+        }
+
+        this.lastHit = Date.now();
+        return player.takeDamage(5);
+    }
+
+    checkCollectibles() {
+        const player = this.characterObject;
+        const collectibles = this.level.collectibles;
+
+        for (let i = collectibles.length - 1; i >= 0; i--) {
+            const item = collectibles[i];
+
+            if (!player.isCollidingWith(item)) {
+                continue;
+            }
+
+            if (item instanceof CoinObject) {
+                this.coinCount++;
+                this.coinBarObject.setPercentage(
+                    Math.round((this.coinCount / this.totalCoins) * 100)
+                );
+            } else if (item instanceof SalsaBottleObject) {
+                this.bottleCount++;
+                this.bottleBarObject.setPercentage(
+                    Math.round((this.bottleCount / this.totalBottles) * 100)
+                );
+            } else {
+                continue;
+            }
+
+
+
+            console.log("coinCount:", this.coinCount);
+            console.log("bottleCount:", this.bottleCount);
+
+            collectibles.splice(i, 1);
+        }
+
+
     }
 
 

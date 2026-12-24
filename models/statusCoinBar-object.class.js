@@ -35,13 +35,14 @@ class StatusCoinBarObject extends DrawableObject {
     * @param {void} No parameters.
     * @return {void} No return value.
     */
-    constructor() {
-        super().loadImage('img/7_statusbars/1_statusbar/1_statusbar_coin/green/0.png');
-        this.loadImages(this.IMAGES);
+    constructor(movableObject) {
+        super().loadImage("img_pollo_locco/img/7_statusbars/1_statusbar/1_statusbar_coin/green/0.png");
+        this.movableObject = movableObject;
+        this.movableObject.loadImages(this.COIN_BAR_IMAGES_GREEN);
         this.x = 0;
         this.y = 40;
         this.width = 200;
-        this.height = 50;
+        this.height = 60;
         this.setPercentage(0);
     }
 
@@ -53,8 +54,8 @@ class StatusCoinBarObject extends DrawableObject {
      */
     setPercentage(percentage) {
         this.percentage = percentage;
-        let path = this.IMAGES[this.resolveImageIndex()];
-        this.img = this.imageCache[path];
+        let path = this.COIN_BAR_IMAGES_GREEN[this.resolveImageIndex()];
+        this.img = this.movableObject.imageCache[path];
     }
 
     /**

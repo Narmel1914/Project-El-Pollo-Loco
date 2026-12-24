@@ -102,4 +102,44 @@ class MovableObject extends DrawableObject {
         return this.energy <= 0;
     }
 
+
+    isCollidingWith(otherObject) {
+        if (!otherObject) {
+            return false;
+        }
+
+        return (
+            this.x < otherObject.x + otherObject.width &&
+            this.x + this.width > otherObject.x &&
+            this.y < otherObject.y + otherObject.height &&
+            this.y + this.height > otherObject.y
+        );
+    }
+
+
+    isLandingOn(otherObject) {
+        if (!otherObject) {
+            return false;
+        }
+
+        const horizontalOverlap =
+            this.x + this.width > otherObject.x &&
+            this.x < otherObject.x + otherObject.width;
+
+        const previousBottom = this.previousY + this.height;
+        const currentBottom = this.y + this.height;
+
+        return (
+            this.speedY < 0 &&
+            horizontalOverlap &&
+            previousBottom <= otherObject.y &&
+            currentBottom >= otherObject.y
+        );
+    }
+
+    takeDamage(amount) {
+        this.energy = Math.max(0, this.energy - amount);
+        return this.energy;
+    }
+
 }
