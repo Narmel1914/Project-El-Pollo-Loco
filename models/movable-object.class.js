@@ -20,6 +20,7 @@ class MovableObject extends DrawableObject {
     imageCache = {};
     energy = 100
 
+
     /**
      * Creates an instance of MovableObject.
      *
@@ -44,6 +45,10 @@ class MovableObject extends DrawableObject {
             }
 
         }, 1000 / 25)
+    }
+    /** Reference Transmission */
+    setWorld() {
+        this.characterObject.worldObject = this;
     }
 
     /*isAboveGround() {
@@ -92,5 +97,9 @@ class MovableObject extends DrawableObject {
         this.currentImage += 1;
     }
 
+
+    isDead() {
+        return this.energy <= 0;
+    }
 
 }

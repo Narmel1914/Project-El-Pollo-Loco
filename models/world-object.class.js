@@ -1,7 +1,6 @@
 class WorldObject {
     characterObject = new CharacterObject(); // Create a new instance of CharacterObject 
     level = level1;
-
     gameCanvas;
     keyboard;
     otherDirection = false;
@@ -123,12 +122,20 @@ class WorldObject {
     }
 
     handleStompCollision(player, enemy) {
-        this.level.enemyObject = this.level.enemyObject.filter(item => item !== enemy);
+        if (enemy.isDead()) {
+            return;
+        }
+
+        enemy.energy = 0;
+        enemy.speed = 0;
+
+        setTimeout(() => {
+            this.level.enemyObject = this.level.enemyObject.filter(item => item !== enemy);
+        }, 500);
 
         player.y = enemy.y - player.height;
         player.speedY = 10;
     }
-
 
 
 
@@ -174,7 +181,7 @@ class WorldObject {
     }
 
 
-    isHurt(playerParam) {
+    isHurt() {
         let timePassed = new Date() - this.lastHit;
         return this.lastHit > 0 && timePassed < 1500;
     }

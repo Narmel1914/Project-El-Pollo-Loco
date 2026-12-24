@@ -4,9 +4,14 @@
 
 const level1 = new Level(
     [
-        new Chicken(), // Créez une nouvelle instance de `Chicken`.
-        new Chicken(),
-        new Chicken(),
+        //new Chicken(), // Créez une nouvelle instance de `Chicken`.
+        //new Chicken(),
+        //new Chicken(),
+        //new Endboss()
+        new Chicken(0), new Chicken(1), new Chicken(2),
+        new ChickenSmall(3), new ChickenSmall(4),
+        new Chicken(5), new Chicken(6), new Chicken(7),
+        new ChickenSmall(8), new ChickenSmall(9),
         new Endboss()
 
     ],
@@ -27,7 +32,13 @@ const level1 = new Level(
 
     ],
     [
-        new CoinObject(400, 300), new CoinObject(400, 200), new CoinObject(400, 100), new CoinObject(600, 200), new CoinObject(600, 300), new CoinObject(800, 300), new CoinObject(1000, 250),
-        new SalsaBottleObject(300), new SalsaBottleObject(450), new SalsaBottleObject(600), new SalsaBottleObject(900), new SalsaBottleObject(1300), new SalsaBottleObject(700), new SalsaBottleObject(1600), new SalsaBottleObject(1800)
+        new CoinObject(400, 300), new CoinObject(400, 200),
+        new CoinObject(400, 100), new CoinObject(600, 200),
+        new CoinObject(600, 300), new CoinObject(800, 300),
+        new CoinObject(1000, 250),
+        new SalsaBottleObject(300), new SalsaBottleObject(450),
+        new SalsaBottleObject(600), new SalsaBottleObject(900),
+        new SalsaBottleObject(1300), new SalsaBottleObject(700),
+        new SalsaBottleObject(1600), new SalsaBottleObject(1800)
     ]
 );
