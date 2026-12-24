@@ -16,7 +16,7 @@ function init(gameCanvas) {
 
 }
 // Google info: javascript keypress eventLISTENER
-// Touche clavier (SPACE, LEFT, UP, RIGHT, DOWN ) Presser --> True
+// Keyboard clavier (SPACE, LEFT, UP, RIGHT, DOWN ) Presser --> True
 window.addEventListener("keydown", (event) => {
 
     if (event.defaultPrevented) {

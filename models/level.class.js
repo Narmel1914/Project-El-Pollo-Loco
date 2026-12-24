@@ -4,12 +4,14 @@ class Level {
     enemyObject;
     cloudsObject;
     backgroundsObject;
-    level_end_x = 1440;
+    collectibles;
+    level_end_x = 2200;
 
-    constructor(enemyObject, cloudsObject, backgroundsObject) {
+    constructor(enemyObject, cloudsObject, backgroundsObject, collectibles) {
         this.enemyObject = enemyObject;
         this.cloudsObject = cloudsObject;
         this.backgroundsObject = backgroundsObject;
+        this.collectibles = collectibles;
 
     }
 }

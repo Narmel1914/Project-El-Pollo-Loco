@@ -1,4 +1,4 @@
-class StatusBarObject extends DrawableObject {
+class StatusHealthBarObject extends DrawableObject {
 
     STATUS_BAR_IMAGES_BLUE = [
         "img_pollo_locco/img/7_statusbars/1_statusbar/2_statusbar_health/blue/0.png",

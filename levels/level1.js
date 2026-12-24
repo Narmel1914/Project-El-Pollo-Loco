@@ -1,4 +1,7 @@
 // Ce script permet  de regrouper la liste des instance de nos differents classe
+
+
+
 const level1 = new Level(
     [
         new Chicken(), // Créez une nouvelle instance de `Chicken`.
@@ -22,5 +25,9 @@ const level1 = new Level(
         new BackgroundObject("img_pollo_locco/img/5_background/layers/1_first_layer/full.png", 720)
 
 
+    ],
+    [
+        new CoinObject(400, 300), new CoinObject(400, 200), new CoinObject(400, 100), new CoinObject(600, 200), new CoinObject(600, 300), new CoinObject(800, 300), new CoinObject(1000, 250),
+        new SalsaBottleObject(300), new SalsaBottleObject(450), new SalsaBottleObject(600), new SalsaBottleObject(900), new SalsaBottleObject(1300), new SalsaBottleObject(700), new SalsaBottleObject(1600), new SalsaBottleObject(1800)
     ]
 );

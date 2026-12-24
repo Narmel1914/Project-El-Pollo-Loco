@@ -84,6 +84,7 @@ class MovableObject extends DrawableObject {
         this.x = Math.max(this.x - this.speed, 60)
 
     }
+
     playAnimation(images) {
         let i = this.currentImage % images.length;
         let path = images[i];

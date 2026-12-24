@@ -10,8 +10,10 @@ class WorldObject {
     cloudParallax = 0.3;
     lastChickenDamageAt = 0;
     lastHit = 0;
-    statusBarObject;
+    healthBarObject;
+    coinBarObject;
     throwwableObject = [new ThrowableObject()];
+    salsaBottles;
     //chickenContactSound = new Audio("audio/chicken-hit.mp3");
 
 
@@ -30,12 +32,9 @@ class WorldObject {
 
         this.keyboard = keyboard; // conservation de la reference keyboard
         this.renderer = new WorldRenderer(this);
-        this.statusBarObject = new StatusBarObject(this.characterObject);
+        this.healthBarObject = new StatusHealthBarObject(this.characterObject);
         this.setMoreCloud();
-
         this.setChickenStartPositions()
-
-
         this.setWorld();
         this.draw(); // Call the draw method to render the objects on the canvas
 
@@ -61,10 +60,12 @@ class WorldObject {
             this.checkChickenContactCollisions();
             this.renderer.drawBackgrounds();
 
-            this.renderer.addToMap(this.statusBarObject, 0);
+            this.renderer.addToMap(this.healthBarObject, 0);
             this.renderer.addToMap(this.characterObject);
+
             this.renderer.addObjectsToMap(this.throwwableObject);
 
+            this.renderer.addObjectsToMap(this.level.collectibles);
             this.renderer.addObjectsToMap(this.level.enemyObject);
             this.renderer.addObjectsToMap(this.level.cloudsObject, this.cloudParallax);
 
@@ -146,7 +147,7 @@ class WorldObject {
 
             this.lastChickenDamageAt = now;
             //console.log("Player und  Enemy :", player.energy);
-            this.statusBarObject.setPercentage(player.energy)
+            this.healthBarObject.setPercentage(player.energy)
         });
     }
 
