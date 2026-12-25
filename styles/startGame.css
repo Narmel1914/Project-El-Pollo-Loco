@@ -33,6 +33,7 @@
   box-shadow: none;
   display: flex;
   align-items: center;
+  position: relative;
 }
 
 #dialog .options-start #game-canvas {
@@ -48,7 +49,22 @@
 .dialog-pollo-loco[open] {
   display: flex;
 }
-
+#dialog .mute-game {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  background-color: rgb(238, 166, 32);
+  font-size: 22px;
+  cursor: pointer;
+}
 @media (max-width: 480px) {
   #dialog .options-start #game-canvas {
     width: 100%;

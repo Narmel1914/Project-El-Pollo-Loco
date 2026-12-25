@@ -3,6 +3,25 @@ let gameHasStarted = false;
 const musicStartGame = new Audio("sounds/game/kontraa-circo-loco-afro-dancehall-music-637254.mp3");
 musicStartGame.loop = true;
 
+const MUTE_STORAGE_KEY = "elPolloLocoMusicMuted";
+musicStartGame.muted = localStorage.getItem(MUTE_STORAGE_KEY) === "true";
+
+
+function updateMuteButton(button) {
+    const muted = musicStartGame.muted;
+    const icon = button.querySelector("i");
+
+    icon.className = muted
+        ? "bi bi-volume-mute-fill"
+        : "bi bi-volume-up-fill";
+
+    button.setAttribute(
+        "aria-label",
+        muted ? "Activer la musique" : "Couper la musique"
+    );
+    button.setAttribute("aria-pressed", String(muted));
+}
+
 function openPlayGame(event) {
     if (event) {
         event.stopPropagation();
@@ -12,12 +31,15 @@ function openPlayGame(event) {
         musicStartGame.volume = 0.15;
 
         musicStartGame.play().catch(error => {
-            console.error("Impossible de lancer la musique du jeu :", error);
+            console.error("Unable to play the game’s music:", error);
         });
     }
 
     const dialog = document.getElementById("dialog");
     dialog.innerHTML = getStartTemplate();
+
+    getEventMuteButton()
+
     const gameCanvas = document.getElementById("game-canvas");
     gameCanvas.classList.add("game-started");
 
@@ -39,3 +61,20 @@ function getOptions() {
     optionsButton.hidden = true;
 }
 
+const muteButton = document.getElementById("mute-game");
+
+function getEventMuteButton() {
+    const muteButton = dialog.querySelector("#mute-game");
+
+    updateMuteButton(muteButton);
+
+    muteButton.addEventListener("click", () => {
+        const nextMuted = !musicStartGame.muted;
+
+        localStorage.setItem(MUTE_STORAGE_KEY, String(nextMuted));
+        musicStartGame.muted = nextMuted;
+
+        updateMuteButton(muteButton);
+    });
+
+}

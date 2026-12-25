@@ -221,10 +221,8 @@ class WorldObject {
                 continue;
             }
 
-
-
-            console.log("coinCount:", this.coinCount);
-            console.log("bottleCount:", this.bottleCount);
+            //console.log("coinCount:", this.coinCount);
+            //console.log("bottleCount:", this.bottleCount);
 
             collectibles.splice(i, 1);
         }
