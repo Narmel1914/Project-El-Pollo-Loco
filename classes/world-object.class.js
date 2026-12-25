@@ -17,6 +17,8 @@ class WorldObject {
 
     coinCount = 0;
     bottleCount = 0;
+    muted = false;
+    win = false;
 
     //chickenContactSound = new Audio("audio/chicken-hit.mp3");
     ctx;
@@ -63,6 +65,11 @@ class WorldObject {
     /** Reference Transmission */
     setWorld() {
         this.characterObject.worldObject = this;
+        this.level.enemyObject.forEach(enemy => {
+            if (enemy instanceof Endboss) {
+                enemy.worldObject = this;
+            }
+        });
     }
     /**
     * Draws the game elements on the canvas.

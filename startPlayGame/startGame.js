@@ -38,7 +38,7 @@ function openPlayGame(event) {
     const dialog = document.getElementById("dialog");
     dialog.innerHTML = getStartTemplate();
 
-    getEventMuteButton()
+    getEventMuteButton(dialog);
 
     const gameCanvas = document.getElementById("game-canvas");
     gameCanvas.classList.add("game-started");
@@ -48,6 +48,9 @@ function openPlayGame(event) {
     getStart();
     dialog.show();
     init(gameCanvas);
+    if (worldObject) {
+        worldObject.muted = musicStartGame.muted;
+    }
 }
 
 
@@ -61,9 +64,9 @@ function getOptions() {
     optionsButton.hidden = true;
 }
 
-const muteButton = document.getElementById("mute-game");
 
-function getEventMuteButton() {
+
+function getEventMuteButton(dialog) {
     const muteButton = dialog.querySelector("#mute-game");
 
     updateMuteButton(muteButton);
@@ -74,7 +77,10 @@ function getEventMuteButton() {
         localStorage.setItem(MUTE_STORAGE_KEY, String(nextMuted));
         musicStartGame.muted = nextMuted;
 
+        if (worldObject) {
+            worldObject.muted = nextMuted;
+        }
+
         updateMuteButton(muteButton);
     });
-
 }
