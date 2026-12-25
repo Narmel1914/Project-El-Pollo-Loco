@@ -1,8 +1,19 @@
 let gameHasStarted = false;
 
+const musicStartGame = new Audio("sounds/game/kontraa-circo-loco-afro-dancehall-music-637254.mp3");
+musicStartGame.loop = true;
+
 function openPlayGame(event) {
     if (event) {
         event.stopPropagation();
+    }
+
+    if (musicStartGame.paused) {
+        musicStartGame.volume = 0.15;
+
+        musicStartGame.play().catch(error => {
+            console.error("Impossible de lancer la musique du jeu :", error);
+        });
     }
 
     const dialog = document.getElementById("dialog");

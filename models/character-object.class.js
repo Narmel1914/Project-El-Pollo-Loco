@@ -73,6 +73,16 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
 
     ]
 
+    ACTION_SOUND = {
+        jump: new Audio("sounds/character/characterJump.wav"),
+        hurt: new Audio("sounds/character/characterDamage.mp3"),
+        dead: new Audio("sounds/character/characterDead.wav"),
+        run: new Audio("sounds/character/characterRun.mp3"),
+        sleep: new Audio("sounds/character/characterSnoring.mp3")
+    };
+
+    currentSoundAction = "idle";
+    idleSince = Date.now();
     worldObject;
 
 
@@ -82,49 +92,32 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
         //this.width = 200;
         //this.height = 220;
         //this.y = 250;
-        //this.loadImages(this.IMAGES_IDLE);
-        //this.loadImages(this.IMAGES_LONG_IDLE);
+        this.loadImages(this.IMAGES_IDLE);
+        this.loadImages(this.IMAGES_LONG_IDLE);
         this.loadImages(this.IMAGES_WALKING);
         this.loadImages(this.IMAGES_JUMPING);
         this.loadImages(this.IMAGES_HURT);
         this.loadImages(this.IMAGES_DEAD);
+
+        this.ACTION_SOUND.run.loop = true;
+        this.ACTION_SOUND.sleep.loop = true;
+
+        Object.values(this.ACTION_SOUND).forEach(sound => {
+            sound.volume = 0.85;
+        });
         this.applyGravity();
         this.animate()
     }
     animate() {
 
-        /*setInterval(() => {
-            if (this.worldObject) {
-                this.x += this.speed;
-            }
-        }, 1000);*/
-
-        //imageCache importer pour Img a afficher ds le canvas
-        // Augmentation de l'index currentImage
-        // Répète le contenu de cette fonction toutes les 50 ms
         setInterval(() => {
-            // Modulo operator % : L'opérateur du reste (%) renvoie le reste de la division de l'opérande gauche par l'opérande droit. 
-            /**
-             * 13/5 => 13 - 2*5 = 3 und 131/5 =>  131 - 26*5 = 1
-             * lorsque le reste de division ne peut plus diviser l'operande alors celui est le resulat du modulo(reste mathematique)
-             */
-            // Attend que le personnage soit relié au monde du jeu
             if (!this.worldObject) return;
-
-            // La mort est prioritaire sur les autres actions
             if (this.worldObject.isDead(this)) {
+                this.playActionSound("dead");
                 this.playAnimation(this.IMAGES_DEAD);
-                return; // Arrête cette exécution du callback
+                return;
 
-            } /* else if (this.worldObject.isHurt()) {
-                // Si le personnage n'est pas mort, vérifie s'il est blessé
-                this.playAnimation(this.IMAGES_HURT);
-            
-            }*/
-
-
-            // Le saut commence seulement si le personnage est au sol
-            // et si la touche Espace vient d'être pressée
+            }
             const keys = this.worldObject.keyboard;
             const onGround = !this.isAboveGround();
             if (onGround && keys.SPACE && !this.jumpKeyWasPressed) {
@@ -137,53 +130,43 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
                 //this.x += this.speed;
                 this.moveRight()
                 //this.walking_sound.play();
-                // voir le personnage seult ds canvas
-                /*this.x = Math.min(
-                    this.x + this.speed,
-                    this.worldObject.canvas.width - this.width
-                );*/
-                // mais il peut aller au dela de longeur de notre IMAGES_WALKING array 
-                // Solution utilisation Operateur Modulo : sera bcp utiliser dans ce Project
-                //this.playAnimation(this.IMAGES_WALKING)
-                //let i = this.currentImage % this.IMAGES_WALKING.length; // let i = 6 % 6 =>  1, Rest 0
-                // 0,1,2,3,4,5,0, 1,2,3,4,5, 0 1,2,3,4,5 etc
-                //let path = this.IMAGES_WALKING[i];
 
-                //this.img = this.imageCache[path];
-                //this.currentImage += 1;
 
             }
             else if (this.worldObject && keys.LEFT && this.x > 60) {
-                // this.otherDirection = true;
-                //this.x -= this.speed;
-                //this.x = Math.max(this.x - this.speed, 60);
+
                 this.moveLeft()
-                //this.walking_sound.play()
-                //this.x = Math.max(this.x - this.speed, 0);
-                //  Animation en marche
-                //this.playAnimation(this.IMAGES_WALKING)
-                //let i = this.currentImage % this.IMAGES_WALKING.length; // let i = 6 % 6 =>  1, Rest 0
-                //let path = this.IMAGES_WALKING[i];
-                //this.img = this.imageCache[path];
-                //this.currentImage += 1;
+
             }
 
             // Mémorise l'état actuel de la touche pour détecter
             // une nouvelle pression sur Espace au prochain passage
             const hurt = this.worldObject.isHurt();
+            if (hurt || !onGround || keys.RIGHT || keys.LEFT || keys.SPACE) {
+                this.idleSince = Date.now();
+            }
             this.jumpKeyWasPressed = keys.SPACE;
             // Choisit l'animation selon l'état du personnage
             if (hurt) {
+                this.playActionSound("hurt");
                 this.playAnimation(this.IMAGES_HURT);
             } else if (!onGround) {
+                this.playActionSound("jump");
                 this.playAnimation(this.IMAGES_JUMPING);
             } else if (keys.RIGHT || keys.LEFT) {
+                this.playActionSound("run");
                 this.playAnimation(this.IMAGES_WALKING);
+            } else if (Date.now() - this.idleSince >= 5000) {
+                this.playActionSound("sleep");
+                this.playAnimation(this.IMAGES_LONG_IDLE);
+            } else {
+                this.playActionSound("idle");
+                this.playAnimation(this.IMAGES_IDLE);
             }
-            //
 
         }, 50);
     }
+
 
     jump() { // Method to make the object jump(sauter)
         //console.log("Jumping character");
@@ -193,7 +176,30 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
             this.speedY = 20;
         }
     }
+
+
     throw() { // Method to make the object throw(lancer)
         console.log("Throwing");
+    }
+
+
+    playActionSound(action) {
+        if (this.currentSoundAction === action) return;
+
+        const previousSound = this.ACTION_SOUND[this.currentSoundAction];
+        if (previousSound?.loop) {
+            previousSound.pause();
+            previousSound.currentTime = 0;
+        }
+
+        this.currentSoundAction = action;
+        const sound = this.ACTION_SOUND[action];
+
+        if (!sound) return;
+
+        sound.currentTime = 0;
+        sound.play().catch(error => {
+            console.error(`Unable to play the audio"${action}" :`, error);
+        });
     }
 }
