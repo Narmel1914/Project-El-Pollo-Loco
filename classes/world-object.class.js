@@ -74,8 +74,6 @@ class WorldObject {
             this.ctx.clearRect(0, 0, this.gameCanvas.width, this.gameCanvas.height);
             this.renderer.updateCamera();
             this.updateChickenMovements();
-
-            this.updateChickenMovements();
             this.checkStompCollisions();
 
 

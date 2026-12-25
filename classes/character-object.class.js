@@ -63,13 +63,13 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
     ];
 
     IMAGES_DEAD = [
-        " img_pollo_locco/img/2_character_pepe/5_dead/D-51.png",
-        " img_pollo_locco/img/2_character_pepe/5_dead/D-52.png",
-        " img_pollo_locco/img/2_character_pepe/5_dead/D-53.png",
-        " img_pollo_locco/img/2_character_pepe/5_dead/D-54.png",
-        " img_pollo_locco/img/2_character_pepe/5_dead/D-55.png",
-        " img_pollo_locco/img/2_character_pepe/5_dead/D-56.png",
-        " img_pollo_locco/img/2_character_pepe/5_dead/D-57.png"
+        "img_pollo_locco/img/2_character_pepe/5_dead/D-51.png",
+        "img_pollo_locco/img/2_character_pepe/5_dead/D-52.png",
+        "img_pollo_locco/img/2_character_pepe/5_dead/D-53.png",
+        "img_pollo_locco/img/2_character_pepe/5_dead/D-54.png",
+        "img_pollo_locco/img/2_character_pepe/5_dead/D-55.png",
+        "img_pollo_locco/img/2_character_pepe/5_dead/D-56.png",
+        "img_pollo_locco/img/2_character_pepe/5_dead/D-57.png"
 
     ]
 
@@ -178,9 +178,6 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
     }
 
 
-    throw() { // Method to make the object throw(lancer)
-        console.log("Throwing");
-    }
 
 
     playActionSound(action) {

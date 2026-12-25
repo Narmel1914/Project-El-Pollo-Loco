@@ -6,7 +6,7 @@ class SalsaBottleObject extends MovableObject {
 
     ];
 
-    movableObject;  // reference Object
+
     offset = {
         top: 10,
         bottom: 10,
