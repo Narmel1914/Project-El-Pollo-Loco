@@ -17,7 +17,7 @@ function updateMuteButton(button) {
 
     button.setAttribute(
         "aria-label",
-        muted ? "Activer la musique" : "Couper la musique"
+        muted ? "STOP MUSIC" : "CUT MUSIC"
     );
     button.setAttribute("aria-pressed", String(muted));
 }

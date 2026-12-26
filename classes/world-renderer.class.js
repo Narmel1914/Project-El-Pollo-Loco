@@ -19,7 +19,7 @@ class WorldRenderer {
         //      this.drawFrame(object, screenX);
     }
 
-    /*drawFrame(object, screenX) {
+    drawFrame(object, screenX) {
         const ctx = this.world.ctx;
         if (object instanceof CharacterObject || object instanceof Chicken) {
             ctx.beginPath();
@@ -29,9 +29,9 @@ class WorldRenderer {
             ctx.stroke();
         }
 
-    }*/
+    }
 
-    /*flipImage(object, screenX) {
+    flipImage(object, screenX) {
         const ctx = this.world.ctx;
 
         ctx.save();
@@ -40,7 +40,7 @@ class WorldRenderer {
         ctx.drawImage(object.img, 0, 0, object.width, object.height);
         ctx.restore();
     }
-    */
+
     updateCamera() {
         const world = this.world;
         const centerX = world.gameCanvas.width / 2;

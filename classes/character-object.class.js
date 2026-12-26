@@ -44,6 +44,8 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
         "img_pollo_locco/img/2_character_pepe/2_walk/W-25.png",
         "img_pollo_locco/img/2_character_pepe/2_walk/W-26.png"
     ];
+
+
     IMAGES_JUMPING = [
         "img_pollo_locco/img/2_character_pepe/3_jump/J-31.png",
         "img_pollo_locco/img/2_character_pepe/3_jump/J-32.png",

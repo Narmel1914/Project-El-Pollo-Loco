@@ -142,4 +142,11 @@ class MovableObject extends DrawableObject {
         return this.energy;
     }
 
+    isHurtEndboss() {
+        let timePassed = new Date().getTime() - this.lastEndbossHit;
+        timePassed = timePassed / 1000;
+        return timePassed < 1.5;
+    }
+
+
 }

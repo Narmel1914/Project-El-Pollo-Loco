@@ -14,7 +14,7 @@ class WorldObject {
     bottleBarObject;
     throwwableObject = [new ThrowableObject()];
     salsaBottles;
-
+    endbossHealthBarObject;
     coinCount = 0;
     bottleCount = 0;
     muted = false;
@@ -41,11 +41,14 @@ class WorldObject {
         this.healthBarObject = new StatusHealthBarObject(this.characterObject);
         this.coinBarObject = new StatusCoinBarObject(this.characterObject);
         this.bottleBarObject = new StatusBootleBarObject(this.characterObject);
+        this.endbossHealthBarObject = new EndbossHealthbar();
 
-        const left = 10;
+        const left = 2;
+        const right = 10;
         this.healthBarObject.x = left;
         this.coinBarObject.x = left;
         this.bottleBarObject.x = left;
+        //this.endbossHealthBarObject.x = right;
 
         this.totalCoins = this.level.collectibles.filter(
             item => item instanceof CoinObject
@@ -91,6 +94,7 @@ class WorldObject {
             this.renderer.addToMap(this.healthBarObject, 0);
             this.renderer.addToMap(this.coinBarObject, 0);
             this.renderer.addToMap(this.bottleBarObject, 0);
+            this.renderer.addToMap(this.endbossHealthBarObject, 0);
 
             this.renderer.addToMap(this.characterObject);
 
@@ -275,6 +279,18 @@ class WorldObject {
 
             chicken.moveChickenLeft();
         });
+    }
+
+    /**
+     * A function that checks the time passed since the last attack to determine if enough time has elapsed.
+     *
+     * @param None
+     * @return {boolean} true if the time passed is greater than 0.5 seconds, false otherwise
+     */
+    checkLastAttack() {
+        let timePassed = new Date().getTime() - this.lastAttack;
+        timePassed = timePassed / 1000;
+        return timePassed > 0.5;
     }
 
 }
