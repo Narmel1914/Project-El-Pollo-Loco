@@ -52,8 +52,9 @@ class Endboss extends MovableObject {
     hurtSound = new Audio("sounds/endboss/endbossApproach.wav");
     deadSound = new Audio("sounds/endboss/endbossApproach.wav");
     audioArrayEndboss = [];
-
-
+    deathFramesPlayed = 0;
+    deathAnimationStarted = false;
+    winScheduled = false;
     worldObject;
 
     /**
@@ -91,7 +92,7 @@ class Endboss extends MovableObject {
      */
     animate() {
         setInterval(() => {
-            if (!this.worldObject) return;
+            if (!this.worldObject || this.isDead()) return;
             this.moveLeft();
         }, 1000 / 30);
 
@@ -114,6 +115,9 @@ class Endboss extends MovableObject {
     }
 
     getPlayAnimationAttackUndAlert() {
+        if (this.isDead()) return;
+
+        this.playAnimation(this.ENDBOSS_IMAGES_WALKING);
         this.playAnimation(this.ENDBOSS_IMAGES_WALKING);
         if (this.worldObject.characterObject.x > this.x - 600) {
             this.speed = 0;
@@ -126,14 +130,39 @@ class Endboss extends MovableObject {
     }
 
     getPlayAnimationHurtUndDead() {
-        if (this.isHurtEndboss()) {
-            this.speed = 0;
-            this.playAnimation(this.ENDBOSS_IMAGES_HURT);
+        if (!this.isDead()) {
+            if (this.isHurtEndboss()) {
+                this.speed = 0;
+                this.playAnimation(this.ENDBOSS_IMAGES_HURT);
+            }
+            return;
         }
-        if (this.isDead()) {
-            this.speed = 0;
+
+        this.speed = 0;
+
+        if (!this.deathAnimationStarted) {
+            this.deathAnimationStarted = true;
+            this.currentImage = 0;
+        }
+
+        if (this.deathFramesPlayed < this.ENDBOSS_IMAGES_DEAD.length) {
             this.playAnimation(this.ENDBOSS_IMAGES_DEAD);
-            this.worldObject.win = true;
+            this.deathFramesPlayed++;
+        }
+
+        if (
+            this.deathFramesPlayed === this.ENDBOSS_IMAGES_DEAD.length &&
+            !this.winScheduled
+        ) {
+            this.winScheduled = true;
+
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    if (this.worldObject) {
+                        this.worldObject.win = true;
+                    }
+                }, 3000);
+            });
         }
     }
     getAnimationAlertMuted() {

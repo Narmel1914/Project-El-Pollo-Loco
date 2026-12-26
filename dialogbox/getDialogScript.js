@@ -21,7 +21,12 @@ function showOptionsDialog() {
         openImpressum();
     });
     returnButton.addEventListener("click", closeOptionsDialog);
+
+    const PlayDescriptionButton = dialog.querySelector("#button-game-description");
+    PlayDescriptionButton.addEventListener("click", openPlayDescriptionDialog);
+
 }
+
 
 
 function closeOptionsDialog() {

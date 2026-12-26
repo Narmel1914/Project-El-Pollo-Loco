@@ -4,7 +4,7 @@ function getDialogTemplate() {
             <div class="dialog-content">
                     <button id="start-button-options"> New Start</button>
                     <button id="button-control"> Setting </button>
-                    <button id="button-game-description"> How to Play </button>
+                    <button id="button-game-description">Game description</button>
                     <button id="button-credits"> Impressum </button>
             </div>
             <div class="close_dialog">

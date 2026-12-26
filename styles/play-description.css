@@ -1,0 +1,35 @@
+#dialog .how-to-play-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: clamp(20px, 4vw, 36px);
+  overflow-y: auto;
+  color: #fff4d6;
+  background: #54220c;
+  border: 3px solid #eea620;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+}
+
+#dialog .how-to-play-text {
+  margin: 0;
+  font-size: clamp(18px, 2.5vw, 24px);
+  line-height: 1.5;
+}
+
+#dialog .how-to-play-dialog .btn_close {
+  align-self: center;
+  padding: 10px 24px;
+  color: white;
+  background: #a74617;
+  border: 2px solid #71300f;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#dialog .how-to-play-dialog .btn_close:hover {
+  background: #78300f;
+}
