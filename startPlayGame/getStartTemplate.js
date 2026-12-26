@@ -15,6 +15,15 @@ function getStartTemplate() {
                     </button>
                 </div>
             </div>
+            <div class="mobile-controls">
+                <button type="button" data-game-key="LEFT" aria-label="Left">←</button>
+                <button type="button" data-game-key="RIGHT" aria-label="Right">→</button>
+                <button type="button" data-game-key="SPACE" aria-label="Jump">ESPACE</button>
+                <button type="button" data-game-key="D" aria-label="Throw">D</button>
+            </div>
+            <div class="rotate-device-message" role="status" aria-live="polite">
+                <p>To play, please turn your device to landscape mode.</p>
+            </div>
         </div>
     `;
 }

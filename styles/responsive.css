@@ -1,35 +1,37 @@
-/* Smartphone */
-@media screen and (max-width: 720px) {
+@media screen and (max-width: 900px) and (orientation: landscape) {
   body {
-    min-height: 100vh;
-    padding: 12px;
-  }
-  h1 {
-    font-size: 32px;
-  }
-  button {
-    padding: clamp(6px, 2vw, 10px) clamp(10px, 3vw, 16px);
-    font-size: clamp(18px, 5vw, 32px);
-  }
-  #canvas {
     width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  h1 {
+    display: none;
+  }
+
+  .game-container {
+    width: min(720px, 100vw, calc(100dvh * 1.5));
+    aspect-ratio: 3 / 2;
+  }
+
+  #canvas,
+  #dialog .options-start #game-canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  .nav-bar {
     height: 100%;
   }
 }
 
-@media screen and (max-width: 320px) and (orientation: landscape) {
-  body {
-    min-height: 100vh;
-    padding: 4px 12px;
-  }
-  h1 {
-    font-size: 32px;
-  }
-  .game-container {
-    width: min(100%, calc((100vh - 60px) * 1.5));
-  }
-  #canvas {
-    height: 100vh;
-    width: 100%;
+@media screen and (max-width: 900px) and (orientation: landscape) {
+  #dialog .mobile-controls [data-game-key="LEFT"],
+  #dialog .mobile-controls [data-game-key="RIGHT"],
+  #dialog .mobile-controls [data-game-key="SPACE"],
+  #dialog .mobile-controls [data-game-key="D"] {
+    display: none;
   }
 }

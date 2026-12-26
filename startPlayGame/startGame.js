@@ -4,7 +4,7 @@ const musicStartGame = new Audio("sounds/game/kontraa-circo-loco-afro-dancehall-
 musicStartGame.loop = true;
 
 const MUTE_STORAGE_KEY = "elPolloLocoMusicMuted";
-const AUTO_START_KEY = "elPolloLocoAutoStart";
+//const AUTO_START_KEY = "elPolloLocoAutoStart";
 
 const audioManager = {
     muted: localStorage.getItem(MUTE_STORAGE_KEY) === "true",
@@ -49,6 +49,11 @@ function openPlayGame(event) {
     playGameMusic(event)
     const dialog = document.getElementById("dialog");
     dialog.innerHTML = getStartTemplate();
+
+    watchMobileOrientation(dialog);
+    bindMobileControls(dialog);
+
+
     const gameCanvas = document.getElementById("game-canvas");
     gameCanvas.classList.add("game-started");
     getEventMuteButton(dialog);
@@ -56,7 +61,7 @@ function openPlayGame(event) {
     const restartButton = dialog.querySelector("#restart-game");
 
     restartButton.addEventListener("click", () => {
-        sessionStorage.setItem(AUTO_START_KEY, "true");
+        sessionStorage.removeItem("elPolloLocoAutoStart");
         window.location.reload();
     });
 
@@ -72,7 +77,26 @@ function openPlayGame(event) {
     }
 }
 
+function bindMobileControls(dialog) {
+    const buttons = dialog.querySelectorAll(".mobile-controls [data-game-key]");
 
+    buttons.forEach(button => {
+        const key = button.dataset.gameKey;
+        const releaseKey = () => {
+            keyboard[key] = false;
+        };
+
+        button.addEventListener("pointerdown", event => {
+            event.preventDefault();
+            button.setPointerCapture(event.pointerId);
+            keyboard[key] = true;
+        });
+
+        button.addEventListener("pointerup", releaseKey);
+        button.addEventListener("pointercancel", releaseKey);
+        button.addEventListener("lostpointercapture", releaseKey);
+    });
+}
 function playGameMusic(event) {
 
     if (event) {
@@ -126,7 +150,30 @@ function muteSong(muteButton) {
     });
 
 }
-getSessionStaaorage();
+
+function watchMobileOrientation(dialog) {
+    const message = dialog.querySelector(".rotate-device-message");
+
+    if (!message) {
+        console.error("Le message de rotation est absent du template du jeu.");
+        return;
+    }
+
+    const isTouchDevice =
+        navigator.maxTouchPoints > 0 ||
+        window.matchMedia("(pointer: coarse)").matches;
+    const isPortrait = window.matchMedia("(orientation: portrait)");
+
+    function updateMessage() {
+        const shouldShow = window.innerWidth <= 900 && isPortrait.matches;
+        message.classList.toggle("is-visible", shouldShow);
+    }
+
+    isPortrait.addEventListener("change", updateMessage);
+    updateMessage();
+}
+
+/*getSessionStaaorage();
 function getSessionStaaorage() {
     document.addEventListener("DOMContentLoaded", () => {
         if (sessionStorage.getItem(AUTO_START_KEY) !== "true") {
@@ -136,4 +183,4 @@ function getSessionStaaorage() {
         sessionStorage.removeItem(AUTO_START_KEY);
         openPlayGame();
     }, { once: true });
-}
+}*/

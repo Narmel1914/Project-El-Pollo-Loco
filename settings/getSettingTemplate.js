@@ -31,7 +31,7 @@ function getSettingTemplate() {
                 </tr>
                  <tr>
                     <td>
-                        <kbd class="settings-key settings-key--space">ESPACE</kbd>
+                        <kbd class="settings-key settings-key--space">SPACE</kbd>
                     </td>
                     <td>Junp Pepe </td>
                 </tr>
