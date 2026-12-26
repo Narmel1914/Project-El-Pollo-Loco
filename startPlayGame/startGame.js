@@ -4,6 +4,7 @@ const musicStartGame = new Audio("sounds/game/kontraa-circo-loco-afro-dancehall-
 musicStartGame.loop = true;
 
 const MUTE_STORAGE_KEY = "elPolloLocoMusicMuted";
+const AUTO_START_KEY = "elPolloLocoAutoStart";
 
 const audioManager = {
     muted: localStorage.getItem(MUTE_STORAGE_KEY) === "true",
@@ -51,6 +52,14 @@ function openPlayGame(event) {
     const gameCanvas = document.getElementById("game-canvas");
     gameCanvas.classList.add("game-started");
     getEventMuteButton(dialog);
+
+    const restartButton = dialog.querySelector("#restart-game");
+
+    restartButton.addEventListener("click", () => {
+        sessionStorage.setItem(AUTO_START_KEY, "true");
+        window.location.reload();
+    });
+
     gameHasStarted = true;
     getOptions();
     getStart();
@@ -116,4 +125,15 @@ function muteSong(muteButton) {
         updateMuteButton(muteButton);
     });
 
+}
+getSessionStaaorage();
+function getSessionStaaorage() {
+    document.addEventListener("DOMContentLoaded", () => {
+        if (sessionStorage.getItem(AUTO_START_KEY) !== "true") {
+            return;
+        }
+
+        sessionStorage.removeItem(AUTO_START_KEY);
+        openPlayGame();
+    }, { once: true });
 }

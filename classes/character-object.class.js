@@ -117,6 +117,7 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
 
         this.animationIntervalId = setInterval(() => {
             if (!this.worldObject) return;
+
             if (this.worldObject.isDead(this)) {
                 this.playActionSound("dead");
                 clearInterval(this.animationIntervalId);
@@ -124,6 +125,12 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
                 //this.playAnimation(this.IMAGES_DEAD);
                 return;
 
+            }
+            if (this.worldObject.win || this.worldObject.gameOver) {
+                this.playActionSound("idle");
+                clearInterval(this.animationIntervalId);
+                clearInterval(this.gravityIntervalId);
+                return;
             }
             const keys = this.worldObject.keyboard;
             const onGround = !this.isAboveGround();

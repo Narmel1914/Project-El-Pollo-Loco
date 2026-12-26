@@ -65,6 +65,80 @@
   font-size: 22px;
   cursor: pointer;
 }
+
+#dialog .end-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(25, 12, 4, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+#dialog .end-screen[hidden] {
+  display: none;
+}
+
+#dialog .end-screen-card {
+  width: min(92%, 560px);
+  padding: clamp(18px, 4vw, 32px);
+  text-align: center;
+  background: linear-gradient(145deg, #fff4d6, #f3b34c);
+  border: 0px solid #8e3b18;
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  animation: end-screen-pop 350ms ease-out;
+}
+
+#dialog .end-screen-image {
+  display: block;
+  width: 100%;
+  max-height: 25vh;
+  margin: 0 auto 16px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 8px rgba(70, 25, 0, 0.4));
+}
+
+#dialog .end-screen-card p {
+  margin: 0 0 18px;
+  color: #54220c;
+  font:
+    bold 22px Arial,
+    sans-serif;
+}
+
+#dialog .end-screen-card .restart-game {
+  position: static;
+  transform: none;
+  padding: 12px 28px;
+  border: 0px solid #71300f;
+  border-radius: 12px;
+  color: white;
+  background: #a74617;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#dialog .end-screen-card .restart-game:hover {
+  background: #78300f;
+}
+#dialog .mute-game {
+  z-index: 3;
+}
+
+@keyframes end-screen-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
 @media (max-width: 480px) {
   #dialog .options-start #game-canvas {
     width: 100%;

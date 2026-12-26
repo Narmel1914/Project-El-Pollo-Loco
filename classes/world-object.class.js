@@ -12,7 +12,8 @@ class WorldObject {
     healthBarObject;
     coinBarObject;
     bottleBarObject;
-    throwwableObject = [new ThrowableObject()];
+    throwwableObject = [];
+    throwKeyWasPressed = false;
     salsaBottles;
     endbossHealthBarObject;
     coinCount = 0;
@@ -22,6 +23,7 @@ class WorldObject {
     gameOver = false;
     youLostImage;
     youWinImage;
+    endScreenShown = false;
 
     //chickenContactSound = new Audio("audio/chicken-hit.mp3");
     ctx;
@@ -100,12 +102,11 @@ class WorldObject {
             this.renderer.updateCamera();
             this.updateChickenMovements();
             this.checkStompCollisions();
-
-
             this.checkEnemyContactCollisions();
             this.checkCollectibles();
+            this.handleBottleThrowInput();
+            this.checkBottleHitsEndboss();
             this.renderer.drawBackgrounds();
-
             this.renderer.addToMap(this.healthBarObject, 0);
             this.renderer.addToMap(this.coinBarObject, 0);
             this.renderer.addToMap(this.bottleBarObject, 0);
@@ -115,18 +116,29 @@ class WorldObject {
                 this.renderer.addToMap(this.characterObject);
             }
 
-            this.renderer.addObjectsToMap(this.throwwableObject);
-
             this.renderer.addObjectsToMap(this.level.collectibles);
             this.renderer.addObjectsToMap(this.level.enemyObject);
             this.renderer.addObjectsToMap(this.level.cloudsObject, this.cloudParallax);
+            this.throwwableObject = this.throwwableObject.filter(
+                bottle => !bottle.removeFromWorld
+            );
+            this.renderer.addObjectsToMap(this.throwwableObject);
 
 
             let self = this;
-            if (this.gameOver) {
+            /*if (this.gameOver) {
                 this.drawEndScreen(this.youLostImage);
             } else if (this.win) {
                 this.drawEndScreen(this.youWinImage);
+            }*/
+
+            this.getEndScreenGame();
+            if (this.gameOver || this.win) {
+                const restartButton = document.getElementById("restart-game");
+
+                if (restartButton) {
+                    restartButton.hidden = false;
+                }
             }
             requestAnimationFrame(function () {
                 self.draw();
@@ -136,7 +148,22 @@ class WorldObject {
             console.log(" Could not load CharacterObject image:", this.characterObject.img.src);
         }
     }
+    getEndScreenGame() {
+        if ((this.gameOver || this.win) && !this.endScreenShown) {
+            const overlay = document.getElementById("end-screen");
+            const image = overlay.querySelector("#end-screen-image");
+            const message = overlay.querySelector("#end-screen-message");
 
+            image.src = this.gameOver ? this.youLostImage.src : this.youWinImage.src;
+            image.alt = this.gameOver ? "You lost" : "You win";
+            message.textContent = this.gameOver
+                ? "The game is over. Try again!"
+                : "Well done! You’ve beaten the boss.";
+
+            overlay.hidden = false;
+            this.endScreenShown = true;
+        }
+    }
     setMoreCloud() {
         const cameraTravel = this.levelWidth - this.gameCanvas.width;
         const lastCloudX =
@@ -342,6 +369,49 @@ class WorldObject {
         let timePassed = new Date().getTime() - this.lastAttack;
         timePassed = timePassed / 1000;
         return timePassed > 0.5;
+    }
+
+    handleBottleThrowInput() {
+        const pressed = this.keyboard.D;
+        const justPressed = pressed && !this.throwKeyWasPressed;
+        this.throwKeyWasPressed = pressed;
+
+        if (!justPressed || this.gameOver || this.win || this.bottleCount <= 0) {
+            return;
+        }
+
+        const player = this.characterObject;
+        const direction = player.otherDirection ? -1 : 1;
+        const x = direction === 1 ? player.x + player.width : player.x - 60;
+        const y = player.y + 130;
+
+        this.throwwableObject.push(new ThrowableObject(x, y, direction));
+        this.bottleCount--;
+
+        this.bottleBarObject.setPercentage(
+            Math.round((this.bottleCount / this.totalBottles) * 100)
+        );
+    }
+
+    checkBottleHitsEndboss() {
+        const boss = this.level.enemyObject.find(enemy => enemy instanceof Endboss);
+
+        if (!boss || boss.isDead()) {
+            return;
+        }
+
+        for (const bottle of this.throwwableObject) {
+            if (bottle.hasHitBoss || !bottle.isCollidingWith(boss)) {
+                continue;
+            }
+
+            bottle.hasHitBoss = true;
+            bottle.bottleHitEnemy = true;
+
+            boss.takeDamage(20);
+            boss.lastEndbossHit = Date.now();
+            this.endbossHealthBarObject.setPercentage(boss.energy);
+        }
     }
 
 }

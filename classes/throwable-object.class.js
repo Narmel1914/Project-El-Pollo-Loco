@@ -28,6 +28,13 @@ class ThrowableObject extends MovableObject {
     ];
     splashSound = new Audio('sounds/throwable/bottleBreak.mp3');
     audioArray = [];
+    direction = 1;
+    hasHitBoss = false;
+    splashStarted = false;
+    splashFramesPlayed = 0;
+    removeFromWorld = false;
+    movementIntervalId;
+    animationIntervalId;
 
     /**
      * Initializes a ThrowableObject with the specified x and y coordinates.
@@ -36,12 +43,13 @@ class ThrowableObject extends MovableObject {
      * @param {number} y - The y-coordinate of the ThrowableObject.
      * @return {void} No return value.
      */
-    constructor(x, y) {
+    constructor(x, y, direction) {
         super().loadImage('img_pollo_locco/img/6_salsa_bottle/salsa_bottle.png');
         this.loadImages(this.BOTTLE_IMAGES_ROTATION);
         this.loadImages(this.BOTTLE_IMAGES_SPLASH);
-        this.x = x + 100;
-        this.y = y + 20;
+        this.x = x;
+        this.y = y;
+        this.direction = direction === -1 ? -1 : 1;
         this.width = 60;
         this.height = 60;
         this.speed = 20;
@@ -60,21 +68,37 @@ class ThrowableObject extends MovableObject {
         this.speedY = 25;
         this.applyGravity();
 
-        setInterval(() => {
-            this.x += this.speed;
+        this.movementIntervalId = setInterval(() => {
+            if (!this.splashStarted) {
+                this.x += this.speed * this.direction;
+            }
         }, 50);
 
-        setInterval(() => {
-            if (this.y >= 400 || this.bottleHitEnemy == true) {
+        this.animationIntervalId = setInterval(() => {
+            if (this.splashStarted) {
+                this.playAnimation(this.BOTTLE_IMAGES_SPLASH);
+                this.splashFramesPlayed++;
+
+                if (this.splashFramesPlayed >= this.BOTTLE_IMAGES_SPLASH.length) {
+                    clearInterval(this.animationIntervalId);
+                    this.removeFromWorld = true;
+                }
+                return;
+            }
+
+            if (this.y >= 400 || this.bottleHitEnemy) {
+                this.splashStarted = true;
                 this.speedY = 0;
                 this.speed = 0;
+                clearInterval(this.movementIntervalId);
+                clearInterval(this.gravityIntervalId);
                 this.playAnimation(this.BOTTLE_IMAGES_SPLASH);
-                if (this.splashSound.played.length == 0 && !world.muted) {
-                    this.splashSound.play();
+                this.splashFramesPlayed = 1;
+                if (this.splashSound.played.length === 0) {
+                    this.splashSound.play().catch(error => {
+                        console.error("Impossible de jouer le son de bouteille :", error);
+                    });
                 }
-                setTimeout(() => {
-                    this.bottleHitEnemy = false;
-                }, 200);
             } else {
                 this.playAnimation(this.BOTTLE_IMAGES_ROTATION);
             }
