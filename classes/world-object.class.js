@@ -19,6 +19,9 @@ class WorldObject {
     bottleCount = 0;
     muted = false;
     win = false;
+    gameOver = false;
+    youLostImage;
+    youWinImage;
 
     //chickenContactSound = new Audio("audio/chicken-hit.mp3");
     ctx;
@@ -36,6 +39,9 @@ class WorldObject {
         this.gameCanvas = gameCanvas;
         this.ctx = gameCanvas.getContext("2d");
 
+        this.setLostImage();
+        this.setWinImage();
+
         this.keyboard = keyboard; // conservation de la reference keyboard
         this.renderer = new WorldRenderer(this);
         this.healthBarObject = new StatusHealthBarObject(this.characterObject);
@@ -44,7 +50,7 @@ class WorldObject {
         this.endbossHealthBarObject = new EndbossHealthbar();
 
         const left = 2;
-        const right = 10;
+        //const right = 10;
         this.healthBarObject.x = left;
         this.coinBarObject.x = left;
         this.bottleBarObject.x = left;
@@ -64,7 +70,16 @@ class WorldObject {
 
 
     }
-
+    setLostImage() {
+        this.youLostImage = new Image();
+        this.youLostImage.src =
+            "img_pollo_locco/img/You won, you lost/Game Over.png";
+    }
+    setWinImage() {
+        this.youWinImage = new Image();
+        this.youWinImage.src =
+            "img_pollo_locco/img/You won, you lost/You Win A.png";
+    }
     /** Reference Transmission */
     setWorld() {
         this.characterObject.worldObject = this;
@@ -96,7 +111,9 @@ class WorldObject {
             this.renderer.addToMap(this.bottleBarObject, 0);
             this.renderer.addToMap(this.endbossHealthBarObject, 0);
 
-            this.renderer.addToMap(this.characterObject);
+            if (!this.characterObject.isDead()) {
+                this.renderer.addToMap(this.characterObject);
+            }
 
             this.renderer.addObjectsToMap(this.throwwableObject);
 
@@ -106,6 +123,11 @@ class WorldObject {
 
 
             let self = this;
+            if (this.gameOver) {
+                this.drawEndScreen(this.youLostImage);
+            } else if (this.win) {
+                this.drawEndScreen(this.youWinImage);
+            }
             requestAnimationFrame(function () {
                 self.draw();
             });
@@ -124,6 +146,24 @@ class WorldObject {
             const y = 10 + Math.random() * 60;
             this.level.cloudsObject.push(new CloudObject(x, y));
         }
+    }
+    drawEndScreen(image) {
+        // Attend que l'image soit chargée avant de la dessiner.
+        if (!image.complete || image.naturalWidth === 0) {
+            return;
+        }
+
+        const scale = Math.min(
+            this.gameCanvas.width / image.naturalWidth,
+            this.gameCanvas.height / image.naturalHeight
+        );
+
+        const width = image.naturalWidth * scale;
+        const height = image.naturalHeight * scale;
+        const x = (this.gameCanvas.width - width) / 2;
+        const y = (this.gameCanvas.height - height) / 2;
+
+        this.ctx.drawImage(image, x, y, width, height);
     }
 
 
@@ -163,6 +203,24 @@ class WorldObject {
     }
 
 
+    hit(player) {
+        if (this.gameOver || player.isDead()) {
+            return player.energy;
+        }
+
+        this.lastHit = Date.now();
+
+        const energy = player.takeDamage(5);
+        this.healthBarObject.setPercentage(energy);
+
+        if (energy === 0) {
+            this.gameOver = true;
+        }
+
+        return energy;
+    }
+
+
     checkEnemyContactCollisions() {
         const player = this.characterObject;
 
@@ -187,23 +245,16 @@ class WorldObject {
             if (now - this.lastChickenDamageAt < 200) {
                 continue;
             }
-
             this.hit(player);
             this.lastChickenDamageAt = now;
             this.healthBarObject.setPercentage(player.energy);
+
+            if (this.gameOver || player.isDead()) {
+                return;
+            }
         }
     }
 
-
-
-    hit(player) {
-        if (player.isDead()) {
-            return 0;
-        }
-
-        this.lastHit = Date.now();
-        return player.takeDamage(5);
-    }
 
     checkCollectibles() {
         const player = this.characterObject;

@@ -1,9 +1,5 @@
 class CharacterObject extends MovableObject { //The CaracterObject class inherits from the MovableObject class, along with its properties and methods
-    height = 280;
-    y = 160;  //ma valeur de depart au sol y = 155
-    speed = 10;
 
-    jumpKeyWasPressed = false;
 
 
     IMAGES_IDLE = [
@@ -83,9 +79,15 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
         sleep: new Audio("sounds/character/characterSnoring.mp3")
     };
 
+    height = 280;
+    y = 160;  //ma valeur de depart au sol y = 155
+    speed = 10;
+
+    jumpKeyWasPressed = false;
     currentSoundAction = "idle";
     idleSince = Date.now();
     worldObject;
+    animationIntervalId;
 
 
 
@@ -106,17 +108,20 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
 
         Object.values(this.ACTION_SOUND).forEach(sound => {
             sound.volume = 0.85;
+            audioManager.register(sound);
         });
         this.applyGravity();
         this.animate()
     }
     animate() {
 
-        setInterval(() => {
+        this.animationIntervalId = setInterval(() => {
             if (!this.worldObject) return;
             if (this.worldObject.isDead(this)) {
                 this.playActionSound("dead");
-                this.playAnimation(this.IMAGES_DEAD);
+                clearInterval(this.animationIntervalId);
+                clearInterval(this.gravityIntervalId);
+                //this.playAnimation(this.IMAGES_DEAD);
                 return;
 
             }

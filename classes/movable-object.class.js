@@ -19,6 +19,7 @@ class MovableObject extends DrawableObject {
     previousY = 0;
     imageCache = {};
     energy = 100
+    gravityIntervalId;
 
 
     /**
@@ -36,7 +37,7 @@ class MovableObject extends DrawableObject {
 
     applyGravity() {
 
-        setInterval(() => {
+        this.gravityIntervalId = setInterval(() => {
             if (this.energy <= 0) return;
             this.previousY = this.y;
             if (this.isAboveGround() || this.speedY > 0) {

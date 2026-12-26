@@ -75,6 +75,11 @@ class Endboss extends MovableObject {
         this.x = 2200;
         this.y = 60;
         this.speed = 0.5;
+
+
+        this.audioArrayEndboss.forEach(sound => {
+            audioManager.register(sound);
+        });
         this.animate();
     }
 

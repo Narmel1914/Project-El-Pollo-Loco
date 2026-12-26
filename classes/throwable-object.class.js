@@ -45,6 +45,7 @@ class ThrowableObject extends MovableObject {
         this.width = 60;
         this.height = 60;
         this.speed = 20;
+        audioManager.register(this.splashSound);
         this.throwBottle();
         this.audioArray.push(this.splashSound);
     }
