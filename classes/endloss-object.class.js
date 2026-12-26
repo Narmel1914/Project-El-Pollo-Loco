@@ -93,92 +93,87 @@ class Endboss extends MovableObject {
         setInterval(() => {
             if (!this.worldObject) return;
             this.speed = 0.5;
-            this.playAnimation(this.ENDBOSS_IMAGES_WALKING);
-            if (this.worldObject.characterObject.x > this.x - 600) {
-                this.speed = 0;
-                this.playAnimation(this.ENDBOSS_IMAGES_ALERT);
-            }
-            if (this.worldObject.characterObject.x > this.x - 500) {
-                this.speed = 2;
-                this.playAnimation(this.ENDBOSS_IMAGES_ATTACK);
-            }
-            if (this.isHurtEndboss()) {
-                this.speed = 0;
-                this.playAnimation(this.ENDBOSS_IMAGES_HURT);
-            }
-            if (this.isDead()) {
-                this.speed = 0;
-                this.playAnimation(this.ENDBOSS_IMAGES_DEAD);
-                this.worldObject.win = true;
-            }
+            this.getPlayAnimationAttackUndAlert();
+            this.getPlayAnimationHurtUndDead();
+
         }, 250);
 
         // sound intervals
         setInterval(() => {
             if (!this.worldObject) return;
-            if (this.worldObject.characterObject.x > this.x - 600) {
-                if (!this.worldObject.muted) {
-                    this.alertSound.muted = false;
-                    this.alertSound.volume = 0.4;
-                    this.alertSound.playbackRate = 1.2;
-                    this.alertSound.play();
-                }
-            }
-            if (this.worldObject.characterObject.x > this.x - 450) {
-                if (!this.worldObject.muted) {
-                    this.attackSound.muted = false;
-                    this.alertSound.muted = true;
-                    this.attackSound.volume = 0.4;
-                    this.attackSound.playbackRate = 1.2;
-                    this.attackSound.play();
-                }
-            }
-            if (this.isHurtEndboss()) {
-                if (!this.worldObject.muted) {
-                    this.alertSound.muted = true;
-                    this.attackSound.muted = true;
-                    this.hurtSound.volume = 0.4;
-                    this.hurtSound.playbackRate = 1.2;
-                    this.hurtSound.play();
-                }
-            }
-            if (this.isDead()) {
-                if (!this.worldObject.muted) {
-                    this.alertSound.muted = true;
-                    this.attackSound.muted = true;
-                    this.hurtSound.muted = true;
-                    this.deadSound.volume = 0.4;
-                    this.deadSound.play();
-                }
-            }
+            this.getAnimationAttackMuted();
+            this.getAnimationAttackMuted();
+            this.getAnimationIsHurt();
+            this.getAnimationIsDead();
         }, 1000);
     }
 
-    /* constructor() {
-         super().loadImage(this.ENDBOSS_CHICKEN[0]);
-         this.width = 230;
-         this.height = 300;
-         this.speed = 0.2;
- 
-         this.loadImages(this.ENDBOSS_CHICKEN);
-         this.x = 1700;
-         this.y = 435 - this.height + 20;
-         this.animate();
- 
-     }
- 
- 
-     animate() {
- 
-         setInterval(() => {
-             this.playAnimation(this.ENDBOSS_CHICKEN);
-         }, 200);
- 
-         setInterval(() => {
-             this.moveLeft();
-         }, 1000 / 60);
-     }*/
+    getPlayAnimationAttackUndAlert() {
+        this.playAnimation(this.ENDBOSS_IMAGES_WALKING);
+        if (this.worldObject.characterObject.x > this.x - 600) {
+            this.speed = 0;
+            this.playAnimation(this.ENDBOSS_IMAGES_ALERT);
+        }
+        if (this.worldObject.characterObject.x > this.x - 500) {
+            this.speed = 2;
+            this.playAnimation(this.ENDBOSS_IMAGES_ATTACK);
+        }
+    }
 
+    getPlayAnimationHurtUndDead() {
+        if (this.isHurtEndboss()) {
+            this.speed = 0;
+            this.playAnimation(this.ENDBOSS_IMAGES_HURT);
+        }
+        if (this.isDead()) {
+            this.speed = 0;
+            this.playAnimation(this.ENDBOSS_IMAGES_DEAD);
+            this.worldObject.win = true;
+        }
+    }
+    getAnimationAlertMuted() {
+        if (this.worldObject.characterObject.x > this.x - 600) {
+            if (!this.worldObject.muted) {
+                this.alertSound.muted = false;
+                this.alertSound.volume = 0.4;
+                this.alertSound.playbackRate = 1.2;
+                this.alertSound.play();
+            }
+        }
+    }
+    getAnimationAttackMuted() {
+        if (this.worldObject.characterObject.x > this.x - 450) {
+            if (!this.worldObject.muted) {
+                this.attackSound.muted = false;
+                this.alertSound.muted = true;
+                this.attackSound.volume = 0.4;
+                this.attackSound.playbackRate = 1.2;
+                this.attackSound.play();
+            }
+        }
+    }
+    getAnimationIsHurt() {
+        if (this.isHurtEndboss()) {
+            if (!this.worldObject.muted) {
+                this.alertSound.muted = true;
+                this.attackSound.muted = true;
+                this.hurtSound.volume = 0.4;
+                this.hurtSound.playbackRate = 1.2;
+                this.hurtSound.play();
+            }
+        }
+    }
+    getAnimationIsDead() {
+        if (this.isDead()) {
+            if (!this.worldObject.muted) {
+                this.alertSound.muted = true;
+                this.attackSound.muted = true;
+                this.hurtSound.muted = true;
+                this.deadSound.volume = 0.4;
+                this.deadSound.play();
+            }
+        }
+    }
 }
 
-// img_pollo_locco\img\4_enemie_boss_chicken\2_alert\G12.png
+
