@@ -25,8 +25,10 @@ function showOptionsDialog() {
     const PlayDescriptionButton = dialog.querySelector("#button-game-description");
     PlayDescriptionButton.addEventListener("click", openPlayDescriptionDialog);
 
-}
+    const settingsButton = dialog.querySelector("#button-control");
+    settingsButton.addEventListener("click", openSettings);
 
+}
 
 
 function closeOptionsDialog() {

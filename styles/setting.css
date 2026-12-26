@@ -1,0 +1,94 @@
+#dialog .settings-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: clamp(16px, 3vw, 22px);
+  overflow-y: auto;
+  color: #111;
+  background: #fff;
+  border: 2px solid #222;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 35%);
+  font-family: Zabars, Arial, Helvetica, sans-serif;
+  font-size: 24px;
+}
+
+#dialog .settings-content h2 {
+  margin: 0;
+  color: #111;
+  text-align: center;
+}
+
+#dialog .settings-table {
+  width: 100%;
+  color: #111;
+  background: #fff;
+  border-collapse: collapse;
+}
+
+#dialog .settings-table th,
+#dialog .settings-table td {
+  padding: 10px 12px;
+  color: #111;
+  border-bottom: 1px solid #ccc;
+}
+
+#dialog .settings-table th {
+  background: #f2f2f2;
+  font-weight: 700;
+}
+
+#dialog .settings-table .settings-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  height: 40px;
+  padding: 4px 10px;
+  color: #111;
+  background: #f5f5f5;
+  border: 1px solid #222;
+  border-radius: 8px;
+  box-shadow: 0 2px 0 #aaa;
+}
+
+#dialog .settings-content .btn_close {
+  align-self: center;
+  padding: 10px 24px;
+  color: #111;
+  background: #f5f5f5;
+  border: 1px solid #222;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#dialog #settings-back {
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  color: #000;
+  background-color: rgb(238, 166, 32);
+  border: 0;
+  border-radius: 8px;
+  font-size: 32px;
+  font-family: Zabars, Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+#dialog .settings-content .btn_close:hover {
+  background: #e5e5e5;
+}
+
+/*@media (max-width: 480px) {
+  #dialog .settings-content {
+    gap: 14px;
+    padding: 20px 16px;
+  }
+
+  #dialog .settings-table th,
+  #dialog .settings-table td {
+    padding: 8px 6px;
+  }
+}*/
