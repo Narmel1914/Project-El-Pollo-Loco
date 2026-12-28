@@ -80,15 +80,6 @@
 #dialog .settings-content .btn_close:hover {
   background: #e5e5e5;
 }
-
-/*@media (max-width: 480px) {
-  #dialog .settings-content {
-    gap: 14px;
-    padding: 20px 16px;
-  }
-
-  #dialog .settings-table th,
-  #dialog .settings-table td {
-    padding: 8px 6px;
-  }
-}*/
+#dialog .settings-content::-webkit-scrollbar {
+  display: none;
+}

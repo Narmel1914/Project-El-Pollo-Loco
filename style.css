@@ -1,6 +1,6 @@
 @font-face {
   font-family: "zabars";
-  src: url("./fonts/zabars.ttf") format("truetype"); /* Chrome 4+, Firefox 3.5, Opera 10+, Safari 3—5 */
+  src: url("./fonts/zabars.ttf") format("truetype");
 }
 * {
   box-sizing: border-box;
@@ -26,22 +26,19 @@ h1 {
   text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
 }
 #canvas {
-  width: 720px;
-  height: 480px;
+  /*width: 720px;
+  height: 480px;*/
   background-color: black;
   background-image: url("./assets/img/startscreen_2.png");
   background-size: 100% 100%;
   background-repeat: no-repeat;
   background-position: center;
-  display: block;
+  display: flex;
 }
 
 .nav-bar {
   position: absolute;
   inset: 0;
-  /*top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);*/
   width: 100%;
   max-width: 720px;
   height: 480px;

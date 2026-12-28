@@ -13,7 +13,7 @@ function getSettingTemplate() {
                 <tbody>
                 <tr>
                     <td>
-                        <kbd class="settings-key" aria-label="Flèche droite">
+                        <kbd class="settings-key" aria-label=" Rigth Arrow ">
                             <i class="bi bi-arrow-right" aria-hidden="true"></i>
                             <span class="visually-hidden">Right Arrow/span>
                         </kbd>
@@ -22,7 +22,7 @@ function getSettingTemplate() {
                 </tr>
                 <tr>
                     <td>
-                        <kbd class="settings-key" aria-label="Flèche gauche">
+                        <kbd class="settings-key" aria-label="Left Arrow">
                             <i class="bi bi-arrow-left" aria-hidden="true"></i>
                             <span class="visually-hidden">Left Arrow</span>
                         </kbd>

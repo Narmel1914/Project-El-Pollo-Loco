@@ -3,7 +3,7 @@
 
 .impressum-wrapper {
   position: relative;
-  width: min(90vw, 560px);
+  width: min(90vw, 520px);
   max-height: 80%;
   overflow-y: auto;
 
