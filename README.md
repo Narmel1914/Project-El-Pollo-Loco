@@ -1,10 +1,6 @@
 # Project-El-Pollo-Loco
 
-In this 2D animated game, your objective is to dodge obstacles by either jumping over them or throwing bottles at enemies. Defeating the final boss — a large hen — is key to winning.
-
-# El Pollo Loco
-
-El Pollo Loco is a browser-based 2D action game built with HTML, CSS, JavaScript, and the HTML Canvas API. Guide Pepe through the desert, avoid enemies, collect items, and defeat the final boss.
+In this 2D animated game built with HTML, CSS, JavaScript and the HTML Canvas API .Your objective is to dodge obstacles by either jumping over them or throwing bottles at enemies. Defeating the final boss — a large hen — is key to winning.
 
 ## Table of Contents
 
@@ -59,6 +55,9 @@ The project is a static website. It does not currently require environment varia
 
 ## Project-structure
 
+Here is how the code is organized:
+
+```
 .
 ├── assets/
 │ └── img/ # Page background and start-screen images
@@ -80,5 +79,7 @@ The project is a static website. It does not currently require environment varia
 ├── script.js # Canvas and keyboard initialization
 ├── style.css # Main page and start-screen styles
 └── jsdoc.json # JSDoc configuration
+
+```
 
 ## Troubleshooting
