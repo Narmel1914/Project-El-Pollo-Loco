@@ -92,11 +92,13 @@ class Endboss extends MovableObject {
      */
     animate() {
         setInterval(() => {
+            if (gameState.paused) return;
             if (!this.worldObject || this.isDead()) return;
             this.moveLeft();
         }, 1000 / 30);
 
         setInterval(() => {
+            if (gameState.paused) return;
             if (!this.worldObject) return;
             this.speed = 0.5;
             this.getPlayAnimationAttackUndAlert();
@@ -106,6 +108,7 @@ class Endboss extends MovableObject {
 
         // sound intervals
         setInterval(() => {
+            if (gameState.paused) return;
             if (!this.worldObject) return;
             this.getAnimationAttackMuted();
             this.getAnimationAttackMuted();

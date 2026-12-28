@@ -96,6 +96,10 @@ class WorldObject {
     *
     */
     draw() {
+        if (gameState.paused) {
+            requestAnimationFrame(() => this.draw());
+            return;
+        }
         try {
             // Toujours initialer le contexte: clearRect() Method JS
             this.ctx.clearRect(0, 0, this.gameCanvas.width, this.gameCanvas.height);

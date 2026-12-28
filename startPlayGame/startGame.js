@@ -1,4 +1,7 @@
+const gameState = { paused: false };
 let gameHasStarted = false;
+
+
 
 const musicStartGame = new Audio("sounds/game/kontraa-circo-loco-afro-dancehall-music-637254.mp3");
 musicStartGame.loop = true;
@@ -28,9 +31,7 @@ const audioManager = {
 audioManager.register(musicStartGame);
 
 
-
 function updateMuteButton(button) {
-
     const muted = audioManager.muted;
 
     const icon = button.querySelector("i");
@@ -50,6 +51,28 @@ function openPlayGame(event) {
     const dialog = document.getElementById("dialog");
     dialog.innerHTML = getStartTemplate();
 
+    const settingsButton = dialog.querySelector("#game-settings");
+    const overlay = dialog.querySelector("#game-options-overlay");
+
+    settingsButton.addEventListener("click", event => {
+        event.stopPropagation();
+
+        gameState.paused = true;
+        keyboard.LEFT = false;
+        keyboard.RIGHT = false;
+        keyboard.SPACE = false;
+        keyboard.D = false;
+        overlay.innerHTML = getMainSettingTemplate();
+        overlay.hidden = false;
+
+        const returnButton = overlay.querySelector("#btn_close");
+        returnButton.addEventListener("click", () => {
+            overlay.hidden = true;
+            overlay.replaceChildren();
+            gameState.paused = false;
+        });
+    });
+
     watchMobileOrientation(dialog);
     bindMobileControls(dialog);
 
@@ -57,6 +80,8 @@ function openPlayGame(event) {
     const gameCanvas = document.getElementById("game-canvas");
     gameCanvas.classList.add("game-started");
     getEventMuteButton(dialog);
+
+
 
     const restartButton = dialog.querySelector("#restart-game");
 

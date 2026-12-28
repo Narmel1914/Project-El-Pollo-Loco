@@ -114,7 +114,7 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
         this.animate()
     }
     animate() {
-
+        if (gameState.paused) return;
         this.animationIntervalId = setInterval(() => {
             if (!this.worldObject) return;
 

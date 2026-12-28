@@ -46,6 +46,7 @@ class Chicken extends MovableObject { //la classe Chicken hérite de la classe M
         // LEFT --> RiGHT moved
         setInterval(() => {
             //this.moveLeft();
+            if (gameState.paused) return;
             this.moveChickenLeft();
         }, 1000 / 60);
 

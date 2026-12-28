@@ -5,6 +5,7 @@ function openSettings() {
     const backButton = dialog.querySelector("#settings-back");
     backButton.addEventListener("click", event => {
         event.stopPropagation();
-        showOptionsDialog();
+        //showOptionsDialog();
+        closeOptionsDialog();
     });
 }

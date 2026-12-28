@@ -11,23 +11,31 @@ function openDialog() {
 
 
 function showOptionsDialog() {
-
     const dialog = document.getElementById("dialog");
-    dialog.innerHTML = getDialogTemplate();
+
+    // Cette fonction insère elle-même le template et relie le bouton Setting.
+    showMainSettingTemplate(dialog);
+
     const impressumButton = dialog.querySelector("#button-credits");
     const returnButton = dialog.querySelector("#btn_close");
-    impressumButton.addEventListener("click", function (event) {
+    const playDescriptionButton =
+        dialog.querySelector("#button-game-description");
+
+    impressumButton.addEventListener("click", event => {
         event.stopPropagation();
         openImpressum();
     });
+
     returnButton.addEventListener("click", closeOptionsDialog);
+    playDescriptionButton.addEventListener(
+        "click",
+        openPlayDescriptionDialog
+    );
+    const newStartButton = dialog.querySelector("#start-button-options");
 
-    const PlayDescriptionButton = dialog.querySelector("#button-game-description");
-    PlayDescriptionButton.addEventListener("click", openPlayDescriptionDialog);
-
-    const settingsButton = dialog.querySelector("#button-control");
-    settingsButton.addEventListener("click", openSettings);
-
+    newStartButton.addEventListener("click", () => {
+        window.location.reload();
+    });
 }
 
 
@@ -80,17 +88,28 @@ function isDialogOrOptionButton() {
 
 
 function isOptionModal(event) {
-    const optionsModal = dialog.querySelector("#options-modal");
-    const optionsButton = document.getElementById("option-game");
-    if (optionsModal === null) {
-        return;
-    }
-    if (event.target === optionsButton) {
+    const gameDialog = document.getElementById("dialog");
+
+    if (!gameDialog) {
         return;
     }
 
-    if (optionsModal.contains(event.target) === false) {
+    const gameOverlay = gameDialog.querySelector("#game-options-overlay");
+
+    // Quand le menu des paramètres en jeu est ouvert,
+    // les clics ne doivent pas fermer le dialogue du jeu.
+    if (gameOverlay && !gameOverlay.hidden) {
+        return;
+    }
+
+    const optionsModal = gameDialog.querySelector("#options-modal");
+    const optionsButton = document.getElementById("option-game");
+
+    if (!optionsModal || event.target === optionsButton) {
+        return;
+    }
+
+    if (!optionsModal.contains(event.target)) {
         closeOptionsDialog();
     }
-
 }

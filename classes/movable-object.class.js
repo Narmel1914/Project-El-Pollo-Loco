@@ -36,7 +36,7 @@ class MovableObject extends DrawableObject {
     }
 
     applyGravity() {
-
+        if (gameState.paused) return;
         this.gravityIntervalId = setInterval(() => {
             if (this.energy <= 0) return;
             this.previousY = this.y;

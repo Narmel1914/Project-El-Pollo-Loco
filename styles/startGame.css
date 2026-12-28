@@ -131,8 +131,72 @@
 #dialog .mobile-controls {
   display: none;
 }
+#dialog .game-toolbar {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transform: translateX(-50%);
+}
 
-@media (orientation: landscape) and (pointer: coarse) {
+#dialog .game-toolbar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  line-height: 1;
+}
+
+#dialog .game-toolbar .mute-game,
+#dialog .game-toolbar #game-settings {
+  position: static;
+  width: 44px;
+  height: 44px;
+  transform: none;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #eea620;
+  cursor: pointer;
+}
+
+#dialog #game-options-overlay:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(0 0 0 / 65%);
+}
+
+#dialog #game-options-overlay[hidden] {
+  display: none;
+}
+
+#dialog .rotate-device-message {
+  display: none;
+}
+
+#dialog .rotate-device-message.is-visible {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  padding: 24px;
+  color: #fff;
+  background: rgb(0 0 0 / 92%);
+  text-align: center;
+}
+
+@media screen and (orientation: landscape) and (pointer: coarse) {
   #dialog .mobile-controls {
     position: absolute;
     z-index: 5;
@@ -160,25 +224,6 @@
   #dialog .end-screen {
     z-index: 8;
   }
-}
-#dialog .rotate-device-message {
-  display: none;
-}
-
-#dialog .rotate-device-message {
-  display: none;
-}
-
-#dialog .rotate-device-message.is-visible {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  color: #fff;
-  background: rgb(0 0 0 / 92%);
-  text-align: center;
 }
 
 @media screen and (max-width: 480px) and (orientation: portrait) and (orientation: portrait) and (hover: none) and (pointer: coarse) {
