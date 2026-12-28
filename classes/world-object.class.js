@@ -163,7 +163,9 @@ class WorldObject {
             message.textContent = this.gameOver
                 ? "The game is over. Try again!"
                 : "Well done! You’ve beaten the boss.";
-
+            if ((this.gameOver || this.win) && !this.endScreenShown) {
+                document.getElementById("options-start").classList.add("game-ended");
+            }
             overlay.hidden = false;
             this.endScreenShown = true;
         }

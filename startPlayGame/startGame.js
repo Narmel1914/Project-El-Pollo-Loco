@@ -54,26 +54,28 @@ function openPlayGame(event) {
     const settingsButton = dialog.querySelector("#game-settings");
     const overlay = dialog.querySelector("#game-options-overlay");
 
+    overlay.addEventListener("click", event => {
+        if (event.target === overlay) {
+            closeGameSettings(overlay);
+        }
+    });
+
     settingsButton.addEventListener("click", event => {
         event.stopPropagation();
 
         gameState.paused = true;
+
         keyboard.LEFT = false;
         keyboard.RIGHT = false;
         keyboard.SPACE = false;
         keyboard.D = false;
-        overlay.innerHTML = getMainSettingTemplate();
-        overlay.hidden = false;
 
-        const returnButton = overlay.querySelector("#btn_close");
-        returnButton.addEventListener("click", () => {
-            overlay.hidden = true;
-            overlay.replaceChildren();
-            gameState.paused = false;
-        });
+        overlay.hidden = false;
+        showGameOptions(overlay);
     });
 
-    watchMobileOrientation(dialog);
+
+    //watchMobileOrientation(dialog);
     bindMobileControls(dialog);
 
 
@@ -100,6 +102,72 @@ function openPlayGame(event) {
     if (worldObject) {
         worldObject.muted = audioManager.muted;
     }
+}
+
+function closeGameSettings(overlay) {
+    overlay.hidden = true;
+    overlay.replaceChildren();
+    gameState.paused = false;
+}
+function showGameOptions(overlay) {
+    overlay.innerHTML = getMainSettingTemplate();
+
+    const newStartButton = overlay.querySelector("#start-button-options");
+    const settingsButton = overlay.querySelector("#button-control");
+    const descriptionButton =
+        overlay.querySelector("#button-game-description");
+    const impressumButton = overlay.querySelector("#button-credits");
+    const closeButton = overlay.querySelector("#btn_close");
+
+    newStartButton.addEventListener("click", event => {
+        event.stopPropagation();
+        window.location.reload();
+    });
+
+    settingsButton.addEventListener("click", event => {
+        event.stopPropagation();
+        overlay.innerHTML = getSettingTemplate();
+
+        /*const backButton = overlay.querySelector("#settings-back");
+        backButton.addEventListener("click", event => {
+            event.stopPropagation();
+            showGameOptions(overlay);
+        });*/
+        closeButton.addEventListener("click", event => {
+            event.stopPropagation();
+            closeGameSettings(overlay);
+        });
+    });
+
+    descriptionButton.addEventListener("click", event => {
+        event.stopPropagation();
+        overlay.innerHTML = getPlayDescriptionTemplate();
+
+        const backButton = overlay.querySelector("#btn_close");
+        backButton.addEventListener("click", event => {
+            event.stopPropagation();
+            showGameOptions(overlay);
+        });
+    });
+
+    impressumButton.addEventListener("click", event => {
+        event.stopPropagation();
+        overlay.innerHTML = getImpressumTemplate();
+
+        const closeImpressumButton =
+            overlay.querySelector("#close-impressum");
+        closeImpressumButton.addEventListener("click", event => {
+            event.stopPropagation();
+            showGameOptions(overlay);
+        });
+    });
+
+    closeButton.addEventListener("click", event => {
+        event.stopPropagation();
+        overlay.hidden = true;
+        overlay.replaceChildren();
+        gameState.paused = false;
+    });
 }
 
 function bindMobileControls(dialog) {
@@ -176,36 +244,42 @@ function muteSong(muteButton) {
 
 }
 
-function watchMobileOrientation(dialog) {
-    const message = dialog.querySelector(".rotate-device-message");
+
+watchMobileOrientation();
+function watchMobileOrientation() {
+    const message = document.getElementById("portrait-warning");
 
     if (!message) {
-        console.error("Le message de rotation est absent du template du jeu.");
+        console.error("L'avertissement d'orientation est absent de index.html.");
         return;
     }
 
-    const isTouchDevice =
-        navigator.maxTouchPoints > 0 ||
-        window.matchMedia("(pointer: coarse)").matches;
-    const isPortrait = window.matchMedia("(orientation: portrait)");
+    const landscape = window.matchMedia("(orientation: landscape)");
+    const coarsePointer = window.matchMedia("(pointer: coarse)");
+    let dismissed = false;
 
     function updateMessage() {
-        const shouldShow = window.innerWidth <= 900 && isPortrait.matches;
-        message.classList.toggle("is-visible", shouldShow);
+        const isMobile =
+            navigator.maxTouchPoints > 0 || coarsePointer.matches;
+
+        message.hidden = !(isMobile && landscape.matches && !dismissed);
     }
 
-    isPortrait.addEventListener("change", updateMessage);
+    message.addEventListener("click", () => {
+        dismissed = true;
+        message.hidden = true;
+    });
+
+    window.addEventListener("resize", updateMessage);
+    landscape.addEventListener("change", () => {
+        dismissed = false;
+        updateMessage();
+    });
+    coarsePointer.addEventListener("change", updateMessage);
+
     updateMessage();
 }
 
-/*getSessionStaaorage();
-function getSessionStaaorage() {
-    document.addEventListener("DOMContentLoaded", () => {
-        if (sessionStorage.getItem(AUTO_START_KEY) !== "true") {
-            return;
-        }
+watchMobileOrientation();
 
-        sessionStorage.removeItem(AUTO_START_KEY);
-        openPlayGame();
-    }, { once: true });
-}*/
+

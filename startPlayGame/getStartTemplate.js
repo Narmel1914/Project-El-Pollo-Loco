@@ -29,9 +29,9 @@ function getStartTemplate() {
                 <button type="button" data-game-key="SPACE" aria-label="Jump">ESPACE</button>
                 <button type="button" data-game-key="D" aria-label="Throw">D</button>
             </div>
-            <div class="rotate-device-message" role="status" aria-live="polite">
+            <!-- <div class="rotate-device-message" role="status" aria-live="polite">
                 <p>To play, please turn your device to landscape mode.</p>
-            </div>
+            </div> -->
         </div>
     `;
 }

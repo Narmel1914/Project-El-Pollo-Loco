@@ -196,6 +196,40 @@
   text-align: center;
 }
 
+#dialog .impressum-wrapper,
+#dialog .how-to-play-dialog {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+#dialog .impressum-wrapper::-webkit-scrollbar,
+#dialog .how-to-play-dialog::-webkit-scrollbar {
+  display: none;
+}
+#dialog .options-start.game-ended .game-toolbar {
+  display: none;
+}
+#portrait-warning {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  padding: 24px;
+  color: #fff;
+  background: rgb(0 0 0 / 95%);
+  text-align: center;
+}
+
+#portrait-warning[hidden] {
+  display: none;
+}
+
+#portrait-warning p {
+  margin: 0;
+  font-size: clamp(24px, 6vw, 36px);
+}
+
 @media screen and (orientation: landscape) and (pointer: coarse) {
   #dialog .mobile-controls {
     position: absolute;
