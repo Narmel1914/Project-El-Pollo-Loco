@@ -79,8 +79,14 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
         sleep: new Audio("sounds/character/characterSnoring.mp3")
     };
 
+    offset = {
+        top: 80,
+        bottom: 10,
+        left: 20,
+        right: 30
+    };
     height = 280;
-    y = 160;  //ma valeur de depart au sol y = 155
+    y = 160;
     speed = 10;
 
     jumpKeyWasPressed = false;
@@ -91,11 +97,17 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
 
 
 
+    /**
+     * Creates an instance of CharacterObject.
+     *  Constructor for initializing the Character class.
+     
+     * @param {void} No parameters.
+     * @return {void} No return value.
+     *
+     * @constructor
+     */
     constructor() {
-        super().loadImage("img_pollo_locco/img/2_character_pepe/2_walk/W-21.png"); // Call the loadImage method from the parent class to load the character image
-        //this.width = 200;
-        //this.height = 220;
-        //this.y = 250;
+        super().loadImage("img_pollo_locco/img/2_character_pepe/2_walk/W-21.png");
         this.loadImages(this.IMAGES_IDLE);
         this.loadImages(this.IMAGES_LONG_IDLE);
         this.loadImages(this.IMAGES_WALKING);
@@ -113,78 +125,98 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
         this.applyGravity();
         this.animate()
     }
+    /** Description placeholder 
+     *   character animation
+     *  @param {void} No parameters.
+     *  @return {void} No return value.
+    */
     animate() {
         if (gameState.paused) return;
         this.animationIntervalId = setInterval(() => {
-            if (!this.worldObject) return;
-
-            if (this.worldObject.isDead(this)) {
-                this.playActionSound("dead");
-                clearInterval(this.animationIntervalId);
-                clearInterval(this.gravityIntervalId);
-                //this.playAnimation(this.IMAGES_DEAD);
-                return;
-
-            }
-            if (this.worldObject.win || this.worldObject.gameOver) {
-                this.playActionSound("idle");
-                clearInterval(this.animationIntervalId);
-                clearInterval(this.gravityIntervalId);
-                return;
-            }
             const keys = this.worldObject.keyboard;
             const onGround = !this.isAboveGround();
-            if (onGround && keys.SPACE && !this.jumpKeyWasPressed) {
-                this.jump();
-            }
-            //this.walking_sound.pause();
-            // Déplacement horizontal : une seule direction à la fois
-            if (this.worldObject && keys.RIGHT && this.x < this.worldObject.level.level_end_x) {
-                //this.otherDirection = false;
-                //this.x += this.speed;
-                this.moveRight()
-                //this.walking_sound.play();
-
-
-            }
-            else if (this.worldObject && keys.LEFT && this.x > 60) {
-
-                this.moveLeft()
-
-            }
-
-            // Mémorise l'état actuel de la touche pour détecter
-            // une nouvelle pression sur Espace au prochain passage
             const hurt = this.worldObject.isHurt();
-            if (hurt || !onGround || keys.RIGHT || keys.LEFT || keys.SPACE) {
-                this.idleSince = Date.now();
-            }
-            this.jumpKeyWasPressed = keys.SPACE;
-            // Choisit l'animation selon l'état du personnage
-            if (hurt) {
-                this.playActionSound("hurt");
-                this.playAnimation(this.IMAGES_HURT);
-            } else if (!onGround) {
-                this.playActionSound("jump");
-                this.playAnimation(this.IMAGES_JUMPING);
-            } else if (keys.RIGHT || keys.LEFT) {
-                this.playActionSound("run");
-                this.playAnimation(this.IMAGES_WALKING);
-            } else if (Date.now() - this.idleSince >= 5000) {
-                this.playActionSound("sleep");
-                this.playAnimation(this.IMAGES_LONG_IDLE);
-            } else {
-                this.playActionSound("idle");
-                this.playAnimation(this.IMAGES_IDLE);
-            }
-
+            this.isCharacterDead();
+            this.getGameStatus();
+            this.getBoottlePosition(keys, onGround);
+            this.getCharacterAction(hurt, keys);
         }, 50);
     }
 
 
-    jump() { // Method to make the object jump(sauter)
-        //console.log("Jumping character");
-        //console.log("this speedy:", this.speedY);
+    /** checks whether the character exists and plays a song*/
+    isCharacterDead() {
+        if (!this.worldObject) return;
+        if (this.worldObject.isDead(this)) {
+            this.playActionSound("dead");
+            clearInterval(this.animationIntervalId);
+            clearInterval(this.gravityIntervalId);;
+            return;
+        }
+    }
+
+
+    /** Check whether the character has won or lost the game */
+    getGameStatus() {
+        if (this.worldObject.win || this.worldObject.gameOver) {
+            this.playActionSound("idle");
+            clearInterval(this.animationIntervalId);
+            clearInterval(this.gravityIntervalId);
+            return;
+        }
+    }
+
+    /**
+     * checking the position of the bottles on the floor
+     *
+     * @param {string} keys: Receive keyboard arrow key inputs
+     * @param {boolean} onGround : The floor area where the bottles are located
+     */
+    getBoottlePosition(keys, onGround) {
+        if (onGround && keys.SPACE && !this.jumpKeyWasPressed) {
+            this.jump();
+        }
+        if (this.worldObject && keys.RIGHT && this.x < this.worldObject.level.level_end_x) {
+            this.moveRight()
+        }
+        else if (this.worldObject && keys.LEFT && this.x > 60) {
+            this.moveLeft()
+        }
+    };
+
+
+    /**
+     * Define the character’s various actions: walking, jumping, sleeping
+     *
+     * @param { boolean} hurt: Check whether the character is  hurted
+     * @param {string} keys: Receive keyboard arrow key inputs
+     */
+    getCharacterAction(hurt, keys) {
+        if (hurt || !onGround || keys.RIGHT || keys.LEFT || keys.SPACE) {
+            this.idleSince = Date.now();
+        }
+        this.jumpKeyWasPressed = keys.SPACE;
+        if (hurt) {
+            this.playActionSound("hurt");
+            this.playAnimation(this.IMAGES_HURT);
+        } else if (!onGround) {
+            this.playActionSound("jump");
+            this.playAnimation(this.IMAGES_JUMPING);
+        } else if (keys.RIGHT || keys.LEFT) {
+            this.playActionSound("run");
+            this.playAnimation(this.IMAGES_WALKING);
+        } else if (Date.now() - this.idleSince >= 5000) {
+            this.playActionSound("sleep");
+            this.playAnimation(this.IMAGES_LONG_IDLE);
+        } else {
+            this.playActionSound("idle");
+            this.playAnimation(this.IMAGES_IDLE);
+        }
+    }
+
+
+    /** The character jumps vertically when the Space key on the keyboard is pressed*/
+    jump() {
         const keys = this.worldObject.keyboard;
         if (keys.SPACE) {
             this.speedY = 20;
@@ -192,22 +224,32 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
     }
 
 
-
-
+    /**
+     * Plays a character-specific song whilst  moving
+     *
+     * @param {boolean} action 
+     */
     playActionSound(action) {
         if (this.currentSoundAction === action) return;
-
         const previousSound = this.ACTION_SOUND[this.currentSoundAction];
+        const sound = this.ACTION_SOUND[action];
+        getSound(previousSound, sound);
+
+    }
+
+    /**
+     * Cross-reference to the previous and current song
+     *
+     * @param {void} previousSound:  previous recorded song
+     * @param {void} sound: currentime recorded song
+     */
+    getSound(previousSound, sound) {
         if (previousSound?.loop) {
             previousSound.pause();
             previousSound.currentTime = 0;
         }
-
         this.currentSoundAction = action;
-        const sound = this.ACTION_SOUND[action];
-
         if (!sound) return;
-
         sound.currentTime = 0;
         sound.play().catch(error => {
             console.error(`Unable to play the audio"${action}" :`, error);
