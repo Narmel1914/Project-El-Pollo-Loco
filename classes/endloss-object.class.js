@@ -1,13 +1,17 @@
+/**
+ This class describes the final enemy
+ *
+ * @extends {MovableObject}
+ *@class
+ */
 class Endboss extends MovableObject {
+
     offset = {
         top: 100,
         bottom: 40,
         left: 20,
         right: 40
     };
-
-    y = 40
-
 
     ENDBOSS_IMAGES_WALKING = [
         "img_pollo_locco/img/4_enemie_boss_chicken/1_walk/G1.png",
@@ -56,6 +60,7 @@ class Endboss extends MovableObject {
     deathAnimationStarted = false;
     winScheduled = false;
     worldObject;
+    y = 40
 
     /**
      * Constructor for initializing the Endboss class.
@@ -76,13 +81,17 @@ class Endboss extends MovableObject {
         this.x = 2200;
         this.y = 60;
         this.speed = 0.5;
+        this.readSound();
 
+        this.animate();
+    }
 
+    readSound() {
         this.audioArrayEndboss.forEach(sound => {
             audioManager.register(sound);
         });
-        this.animate();
     }
+
 
     /**
      * Animates the end boss character, controlling its movement, animations, and sounds.
@@ -96,30 +105,39 @@ class Endboss extends MovableObject {
             if (!this.worldObject || this.isDead()) return;
             this.moveLeft();
         }, 1000 / 30);
+        this.setInterval_250();
+        this.setInterval_1000();
+    }
 
+
+    /** animating objects at 25 ms intervals */
+    setInterval_250() {
         setInterval(() => {
             if (gameState.paused) return;
             if (!this.worldObject) return;
             this.speed = 0.5;
             this.getPlayAnimationAttackUndAlert();
             this.getPlayAnimationHurtUndDead();
-
         }, 250);
 
-        // sound intervals
+    }
+
+
+    /** animating objects at 1s intervals */
+    setInterval_1000() {
         setInterval(() => {
             if (gameState.paused) return;
             if (!this.worldObject) return;
-            this.getAnimationAttackMuted();
             this.getAnimationAttackMuted();
             this.getAnimationIsHurt();
             this.getAnimationIsDead();
         }, 1000);
     }
 
+
+    /** Trigger the ‘Attack’ animation and the endboss alert*/
     getPlayAnimationAttackUndAlert() {
         if (this.isDead()) return;
-
         this.playAnimation(this.ENDBOSS_IMAGES_WALKING);
         this.playAnimation(this.ENDBOSS_IMAGES_WALKING);
         if (this.worldObject.characterObject.x > this.x - 600) {
@@ -132,6 +150,8 @@ class Endboss extends MovableObject {
         }
     }
 
+
+    /** Play the ‘Injured and Dead’ animation for the end boss*/
     getPlayAnimationHurtUndDead() {
         if (!this.isDead()) {
             if (this.isHurtEndboss()) {
@@ -140,23 +160,28 @@ class Endboss extends MovableObject {
             }
             return;
         }
+        this.stateAnimationDeath();
+        this.stateEndboss();
+    }
 
+
+    /** the Death() animation of the final boss */
+    stateAnimationDeath() {
         this.speed = 0;
-
         if (!this.deathAnimationStarted) {
             this.deathAnimationStarted = true;
             this.currentImage = 0;
         }
-
         if (this.deathFramesPlayed < this.ENDBOSS_IMAGES_DEAD.length) {
             this.playAnimation(this.ENDBOSS_IMAGES_DEAD);
             this.deathFramesPlayed++;
         }
+    }
 
-        if (
-            this.deathFramesPlayed === this.ENDBOSS_IMAGES_DEAD.length &&
-            !this.winScheduled
-        ) {
+
+    /** represent the Endboss State in the event of victory or success  */
+    stateEndboss() {
+        if (this.deathFramesPlayed === this.ENDBOSS_IMAGES_DEAD.length && !this.winScheduled) {
             this.winScheduled = true;
 
             requestAnimationFrame(() => {
@@ -168,6 +193,9 @@ class Endboss extends MovableObject {
             });
         }
     }
+
+
+    /** management of alarm of endboss: Alert-Muted*/
     getAnimationAlertMuted() {
         if (this.worldObject.characterObject.x > this.x - 600) {
             if (!this.worldObject.muted) {
@@ -178,6 +206,9 @@ class Endboss extends MovableObject {
             }
         }
     }
+
+
+    /** management of alarm of endboss: Attack-Muted*/
     getAnimationAttackMuted() {
         if (this.worldObject.characterObject.x > this.x - 450) {
             if (!this.worldObject.muted) {
@@ -189,6 +220,9 @@ class Endboss extends MovableObject {
             }
         }
     }
+
+
+    /** management of alarm of endboss: Is Hurt*/
     getAnimationIsHurt() {
         if (this.isHurtEndboss()) {
             if (!this.worldObject.muted) {
@@ -200,6 +234,8 @@ class Endboss extends MovableObject {
             }
         }
     }
+
+    /** management of alarm of endboss: Alert-Muted*/
     getAnimationIsDead() {
         if (this.isDead()) {
             if (!this.worldObject.muted) {

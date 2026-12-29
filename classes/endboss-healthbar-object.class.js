@@ -1,4 +1,15 @@
+/**
+ * This class describes the energy progression status of the final enemies
+ *
+ * @class EndbossHealthbar
+ * @extends {MovableObject}
+ */
 class EndbossHealthbar extends MovableObject {
+    /**
+     * percentage of energy possessed by the final enemy
+     *
+     * @type {number}
+     */
     percentage = 100;
     ENDBOSS_IMAGES = [
         'img_pollo_locco/img/7_statusbars/2_statusbar_endboss/orange/orange0.png',
@@ -8,7 +19,6 @@ class EndbossHealthbar extends MovableObject {
         'img_pollo_locco/img/7_statusbars/2_statusbar_endboss/orange/orange80.png',
         'img_pollo_locco/img/7_statusbars/2_statusbar_endboss/orange/orange100.png'
     ];
-
 
 
     /**

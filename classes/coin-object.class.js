@@ -1,3 +1,10 @@
+/**
+ * This class describes the small collectable bronze coins collected by the character
+ *
+ * @class 
+ * @typedef {CoinObject}
+ * @extends {MovableObject}
+ */
 class CoinObject extends MovableObject {
     offset = {
         top: 20,

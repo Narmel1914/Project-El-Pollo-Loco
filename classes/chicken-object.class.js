@@ -1,4 +1,10 @@
-class Chicken extends MovableObject { //la classe Chicken hérite de la classe MovableObject avec propriétés et méthodes
+/**
+ * This class describes the characteristics of the game’s ‘chicken’ enemy;
+ * the chicken moves from right to left at regular intervals
+ * @extends {MovableObject} MovableObject- represents the class for mobile objects in the game. 
+ * @class
+ */
+class Chicken extends MovableObject {
 
     offset = {
         top: 0,
@@ -17,18 +23,17 @@ class Chicken extends MovableObject { //la classe Chicken hérite de la classe M
 
 
     CHICKEN_DEAD = ["img_pollo_locco/img/3_enemies_chicken/chicken_normal/2_dead/dead.png"]
+
+    /**
+     * Constructor for initializing the Chicken object.
+     * @param {number} id identifies the chicken’s ID in the Array 
+     * @return {void} No return value.
+     */
     constructor(id) {
         super();
         this.height = 60;
         this.width = 60;
-        //x = Math.random() * 450,
-        //this.x = 20 + Math.random() * 200;
         this.id = id;
-
-        //this.x = Math.random() * 450;
-        //this.y = 315;
-        //this.speed = 0.15 + Math.random() * 0.20;  
-        // varier la vitesse de deplacement de Chicken aletoire
         this.x = 500 + Math.floor(Math.random() * 2000);
         this.y = 360;
         this.speed = 0.15 + Math.random() * 0.25;
@@ -39,10 +44,13 @@ class Chicken extends MovableObject { //la classe Chicken hérite de la classe M
         this.animate()
     }
 
+    /** Description placeholder 
+    * Sets intervals for animations based on movement and death status.
+     *
+     * @param {void} No parameters.
+     * @return {void} No return value.
+    */
     animate() {
-        //imageCache importer pour Img a afficher ds le canvas
-        // Augmentation de l'index currentImage
-
         // LEFT --> RiGHT moved
         setInterval(() => {
             //this.moveLeft();
@@ -60,13 +68,9 @@ class Chicken extends MovableObject { //la classe Chicken hérite de la classe M
             }
         }, 150);
 
-        /*setInterval(() => {
-            this.x -= this.speed; // extraire de 0.15 sur la valeur actuelle de pixel tous les 16ms
-        }, 1000 / 60);*/
-
-
     }
 
+    /** the chicken moves from right to left */
     moveChickenLeft() {
         this.x -= this.speed;
     }

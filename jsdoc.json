@@ -1,22 +1,30 @@
-{ "source": { 
-
-"include": ["classes/background-object.class.js", "classes/character-object.class.js",
-            "classes/chicken-object.class.js", "classes/chicken-object.class.js", 
-            "classes/cloud-object.class.js", "classes/coin-object.class.js",
-            "classes/drawable-object.class.js","classes/endboss-healthbar-object.class.js",
-            "classes/endloss-object.class.js", "classes/keyboard-object.class.js",
-            "classes/level.class.js", "classes/movable-object.class.js",
-            "classes/salsaBottle-object.class.js", "classes/smallchicken-object.class.js",
-            "classes/statusBottleBar-object.class.js","classes/statusCoinBar-object.class.js",
-            "classes/statusHealthBar-object.class.js", "classes/throwable-object.class.js",
+{
+    "source": {
+        "include": [
+            "classes/background-object.class.js",
+            "classes/character-object.class.js",
+            "classes/chicken-object.class.js",
+            "classes/cloud-object.class.js",
+            "classes/coin-object.class.js",
+            "classes/drawable-object.class.js",
+            "classes/endboss-healthbar-object.class.js",
+            "classes/endloss-object.class.js",
+            "classes/keyboard-object.class.js",
+            "classes/level.class.js",
+            "classes/movable-object.class.js",
+            "classes/salsaBottle-object.class.js",
+            "classes/smallchicken-object.class.js",
+            "classes/statusBottleBar-object.class.js",
+            "classes/statusCoinBar-object.class.js",
+            "classes/statusHealthBar-object.class.js",
+            "classes/throwable-object.class.js",
+            "classes/world-object.class.js",
             "classes/world-renderer.class.js"
-
-] 
-
-}, "opts": { 
-
-"destination": "./out" 
-
-} 
-
+        ],
+        "includePattern": ".+\\.js$"
+    },
+    "opts": {
+        "destination": "./out",
+        "recurse": true
+    }
 }

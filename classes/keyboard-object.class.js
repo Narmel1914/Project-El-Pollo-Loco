@@ -1,10 +1,9 @@
 /**
  * Set the keyboard keys to be used to play El Pollo Loco
  * Create new keyboord 
- * @class KeyboardObject
- * @typedef {KeyboardObject}
-
  *
+ * 
+ * @class KeyboardObject
  */
 class KeyboardObject {
 
