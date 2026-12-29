@@ -1,7 +1,18 @@
+/**
+ * This class describes the characteristics of the game character,
+ * their various states and their position in the world, and their movement speed
+ *
+ * @class CharacterObject
+ * @typedef {CharacterObject} CharacterObject - represent the Character
+ * @extends {MovableObject} MovableObject- represents the class for mobile objects in the game. 
+ */
 class CharacterObject extends MovableObject { //The CaracterObject class inherits from the MovableObject class, along with its properties and methods
 
-
-
+    /**
+     * IMAGES_IDLE: an array containing the character in short idle mode
+     *
+     * @type {{Array}}
+     */
     IMAGES_IDLE = [
         "img_pollo_locco/img/2_character_pepe/1_idle/idle/I-1.png",
         "img_pollo_locco/img/2_character_pepe/1_idle/idle/I-2.png",
@@ -17,6 +28,11 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
     ];
 
 
+    /**
+     * IMAGES_LONG: an array containing the character in short idle mode
+     *
+     * @type {{Array}}
+     */
     IMAGES_LONG_IDLE = [
         "img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-11.png",
         "img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-12.png",
@@ -32,6 +48,11 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
     ];
 
 
+    /**
+     * IMAGES_WALKING: an array containing the character in walking mode.
+     *
+     * @type {{Array}}
+     */
     IMAGES_WALKING = [
         "img_pollo_locco/img/2_character_pepe/2_walk/W-21.png",
         "img_pollo_locco/img/2_character_pepe/2_walk/W-22.png",
@@ -42,6 +63,11 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
     ];
 
 
+    /**
+     * IMAGES_JUMPING: an array containing the character in jump mode.
+     *
+     * @type {{Array}}
+     */
     IMAGES_JUMPING = [
         "img_pollo_locco/img/2_character_pepe/3_jump/J-31.png",
         "img_pollo_locco/img/2_character_pepe/3_jump/J-32.png",
@@ -54,12 +80,24 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
         "img_pollo_locco/img/2_character_pepe/3_jump/J-39.png"
     ];
 
+
+    /**
+     * IMAGES_HURT: an array containing the character in Hurt mode.
+     *
+     * @type {{Array}}
+     */
     IMAGES_HURT = [
         "img_pollo_locco/img/2_character_pepe/4_hurt/H-41.png",
         "img_pollo_locco/img/2_character_pepe/4_hurt/H-42.png",
         "img_pollo_locco/img/2_character_pepe/4_hurt/H-43.png"
     ];
 
+
+    /**
+     * IMAGES_DEAD: an array containing the character in Dead mode.
+     *
+     * @type {{Array}}
+     */
     IMAGES_DEAD = [
         "img_pollo_locco/img/2_character_pepe/5_dead/D-51.png",
         "img_pollo_locco/img/2_character_pepe/5_dead/D-52.png",
@@ -69,8 +107,9 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
         "img_pollo_locco/img/2_character_pepe/5_dead/D-56.png",
         "img_pollo_locco/img/2_character_pepe/5_dead/D-57.png"
 
-    ]
+    ];
 
+    /** ACTION_SOUND: an array containing the sound effects for the character’s various actions. */
     ACTION_SOUND = {
         jump: new Audio("sounds/character/characterJump.wav"),
         hurt: new Audio("sounds/character/characterDamage.mp3"),
@@ -85,16 +124,15 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
         left: 20,
         right: 30
     };
+
     height = 280;
     y = 160;
     speed = 10;
-
     jumpKeyWasPressed = false;
     currentSoundAction = "idle";
     idleSince = Date.now();
     worldObject;
     animationIntervalId;
-
 
 
     /**
@@ -104,7 +142,7 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
      * @param {void} No parameters.
      * @return {void} No return value.
      *
-     * @constructor
+     * @constructor: Creates an instance of CharacterObject.
      */
     constructor() {
         super().loadImage("img_pollo_locco/img/2_character_pepe/2_walk/W-21.png");
@@ -125,7 +163,9 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
         this.applyGravity();
         this.animate()
     }
-    /** Description placeholder 
+
+
+    /*   The `animate()` method allows objects in the world to be dynamic
      *   character animation
      *  @param {void} No parameters.
      *  @return {void} No return value.
@@ -166,6 +206,7 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
         }
     }
 
+
     /**
      * checking the position of the bottles on the floor
      *
@@ -197,20 +238,15 @@ class CharacterObject extends MovableObject { //The CaracterObject class inherit
         }
         this.jumpKeyWasPressed = keys.SPACE;
         if (hurt) {
-            this.playActionSound("hurt");
-            this.playAnimation(this.IMAGES_HURT);
+            this.playActionSound("hurt"); this.playAnimation(this.IMAGES_HURT);
         } else if (!onGround) {
-            this.playActionSound("jump");
-            this.playAnimation(this.IMAGES_JUMPING);
+            this.playActionSound("jump"); this.playAnimation(this.IMAGES_JUMPING);
         } else if (keys.RIGHT || keys.LEFT) {
-            this.playActionSound("run");
-            this.playAnimation(this.IMAGES_WALKING);
+            this.playActionSound("run"); this.playAnimation(this.IMAGES_WALKING);
         } else if (Date.now() - this.idleSince >= 5000) {
-            this.playActionSound("sleep");
-            this.playAnimation(this.IMAGES_LONG_IDLE);
+            this.playActionSound("sleep"); this.playAnimation(this.IMAGES_LONG_IDLE);
         } else {
-            this.playActionSound("idle");
-            this.playAnimation(this.IMAGES_IDLE);
+            this.playActionSound("idle"); this.playAnimation(this.IMAGES_IDLE);
         }
     }
 

@@ -1,20 +1,20 @@
 
 /**
- * Description placeholder
- *
- * @class BackgroundObject
+ * Represents the World in which the game takes place
+ * Creats a new Person
+ * @class 
  * @typedef {BackgroundObject}
  * @extends {MovableObject} - Parent class for mobile objects
  */
 class BackgroundObject extends MovableObject {
 
     /**
-     * Creates an instance of BackgroundObject.
-     *
+     * 
+     * Initializes a BackgroundObject with the specified image path and x-coordinate.
      * @constructor
-     * @param {string} imgPath 
-     * @param {number} x x-coordinates of the object on the canvas
-     * @param {number} y y-coordinates of the object on the canvas
+     * @param {string} imgPath: The path to the image file is located locally.
+     * @param {number} x: x-coordinates of the object on the game-canvas
+     * @param {number} y: y-coordinates of the object on the game-canvas
      */
     constructor(imgPath, x, y) {
         super().loadImage(imgPath);

@@ -82,9 +82,6 @@ function openPlayGame(event) {
     const gameCanvas = document.getElementById("game-canvas");
     gameCanvas.classList.add("game-started");
     getEventMuteButton(dialog);
-
-
-
     const restartButton = dialog.querySelector("#restart-game");
 
     restartButton.addEventListener("click", () => {
@@ -97,6 +94,20 @@ function openPlayGame(event) {
     getStart();
     dialog.show();
 
+    const fullscreenButton = dialog.querySelector("#fullscreen-game");
+    const gameContainer = dialog.querySelector("#options-start");
+
+    fullscreenButton.addEventListener("click", async () => {
+        try {
+            if (document.fullscreenElement === gameContainer) {
+                await document.exitFullscreen();
+            } else {
+                await gameContainer.requestFullscreen();
+            }
+        } catch (error) {
+            console.error("Impossible de passer en plein écran :", error);
+        }
+    });
     init(gameCanvas);
 
     if (worldObject) {

@@ -3,6 +3,9 @@ function getStartTemplate() {
         <div class="options-start" id="options-start">
 
             <div class="game-toolbar">
+                <button id="fullscreen-game" type="button" aria-label="Full Screen">
+                    <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                </button>
                 <button id="game-settings" type="button" aria-label="Setting">
                     <i class="bi bi-gear-fill" aria-hidden="true"></i>
                 </button>

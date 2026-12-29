@@ -1,3 +1,4 @@
+
 class WorldObject {
     characterObject = new CharacterObject(); // Create a new instance of CharacterObject 
     level = level1;
@@ -48,6 +49,8 @@ class WorldObject {
         this.renderer = new WorldRenderer(this);
         this.healthBarObject = new StatusHealthBarObject(this.characterObject);
         this.coinBarObject = new StatusCoinBarObject(this.characterObject);
+
+
         this.bottleBarObject = new StatusBootleBarObject(this.characterObject);
         this.endbossHealthBarObject = new EndbossHealthbar();
 
