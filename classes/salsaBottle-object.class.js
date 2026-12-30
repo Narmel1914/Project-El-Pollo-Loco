@@ -38,6 +38,7 @@ class SalsaBottleObject extends MovableObject {
      */
     animate() {
         setInterval(() => {
+            if (gameState.paused || gameState.ended) return;
             this.playAnimation(this.BOTTLE_ON_GROUND_IMAGE);
         }, 400);
     }

@@ -51,14 +51,15 @@ class Endboss extends MovableObject {
     ];
 
 
-    alertSound = new Audio("sounds/endboss/endbossApproach.wav");
-    attackSound = new Audio("sounds/endboss/endbossApproach.wav");
-    hurtSound = new Audio("sounds/endboss/endbossApproach.wav");
-    deadSound = new Audio("sounds/endboss/endbossApproach.wav");
+    alertSound = new Audio("sounds/endboss/alert-sound.mp3");
+    attackSound = new Audio("sounds/endboss/attack-sound.mp3");
+    hurtSound = new Audio("sounds/endboss/hurt-sound.mp3");
+    deadSound = new Audio("sounds/endboss/dead-sound.mp3");
     audioArrayEndboss = [];
     deathFramesPlayed = 0;
     deathAnimationStarted = false;
     winScheduled = false;
+    currentBossAnimation = null;
     worldObject;
     y = 40
 
@@ -76,13 +77,10 @@ class Endboss extends MovableObject {
         this.loadImages(this.ENDBOSS_IMAGES_HURT);
         this.loadImages(this.ENDBOSS_IMAGES_DEAD);
         this.audioArrayEndboss.push(this.alertSound, this.attackSound, this.hurtSound, this.deadSound);
-        this.height = 400;
-        this.width = 300;
-        this.x = 2200;
-        this.y = 60;
+        this.height = 400; this.width = 300;
+        this.x = 2200; this.y = 60;
         this.speed = 0.5;
         this.readSound();
-
         this.animate();
     }
 
@@ -92,6 +90,15 @@ class Endboss extends MovableObject {
         });
     }
 
+
+    playBossAnimation(state, images) {
+        if (this.currentBossAnimation !== state) {
+            this.currentBossAnimation = state;
+            this.currentImage = 0;
+        }
+
+        this.playAnimation(images);
+    }
 
     /**
      * Animates the end boss character, controlling its movement, animations, and sounds.
@@ -113,9 +120,9 @@ class Endboss extends MovableObject {
     /** animating objects at 25 ms intervals */
     setInterval_250() {
         setInterval(() => {
-            if (gameState.paused) return;
+            if (gameState.paused || gameState.ended) return;
             if (!this.worldObject) return;
-            this.speed = 0.5;
+            //this.speed = 0.5;
             this.getPlayAnimationAttackUndAlert();
             this.getPlayAnimationHurtUndDead();
         }, 250);
@@ -126,7 +133,7 @@ class Endboss extends MovableObject {
     /** animating objects at 1s intervals */
     setInterval_1000() {
         setInterval(() => {
-            if (gameState.paused) return;
+            if (gameState.paused || gameState.ended) return;
             if (!this.worldObject) return;
             this.getAnimationAttackMuted();
             this.getAnimationIsHurt();
@@ -137,16 +144,17 @@ class Endboss extends MovableObject {
 
     /** Trigger the ‘Attack’ animation and the endboss alert*/
     getPlayAnimationAttackUndAlert() {
-        if (this.isDead()) return;
-        this.playAnimation(this.ENDBOSS_IMAGES_WALKING);
-        this.playAnimation(this.ENDBOSS_IMAGES_WALKING);
-        if (this.worldObject.characterObject.x > this.x - 600) {
-            this.speed = 0;
-            this.playAnimation(this.ENDBOSS_IMAGES_ALERT);
-        }
-        if (this.worldObject.characterObject.x > this.x - 500) {
+        if (this.isDead() || this.isHurtEndboss()) return;
+        const distance = this.x - this.worldObject.characterObject.x;
+        if (distance <= 500) {
             this.speed = 2;
-            this.playAnimation(this.ENDBOSS_IMAGES_ATTACK);
+            this.playBossAnimation("attack", this.ENDBOSS_IMAGES_ATTACK);
+        } else if (distance <= 600) {
+            this.speed = 0;
+            this.playBossAnimation("alert", this.ENDBOSS_IMAGES_ALERT);
+        } else {
+            this.speed = 0.5;
+            this.playBossAnimation("walking", this.ENDBOSS_IMAGES_WALKING);
         }
     }
 
@@ -156,12 +164,12 @@ class Endboss extends MovableObject {
         if (!this.isDead()) {
             if (this.isHurtEndboss()) {
                 this.speed = 0;
-                this.playAnimation(this.ENDBOSS_IMAGES_HURT);
+                this.playBossAnimation("hurt", this.ENDBOSS_IMAGES_HURT);
             }
             return;
         }
         this.stateAnimationDeath();
-        this.stateEndboss();
+        this.stateEndBoss();
     }
 
 
@@ -170,6 +178,7 @@ class Endboss extends MovableObject {
         this.speed = 0;
         if (!this.deathAnimationStarted) {
             this.deathAnimationStarted = true;
+            this.currentBossAnimation = "dead";
             this.currentImage = 0;
         }
         if (this.deathFramesPlayed < this.ENDBOSS_IMAGES_DEAD.length) {
@@ -180,16 +189,18 @@ class Endboss extends MovableObject {
 
 
     /** represent the Endboss State in the event of victory or success  */
-    stateEndboss() {
+    stateEndBoss() {
         if (this.deathFramesPlayed === this.ENDBOSS_IMAGES_DEAD.length && !this.winScheduled) {
             this.winScheduled = true;
+            gameState.ended = true;
+            this.worldObject.characterObject.playActionSound("idle");
 
             requestAnimationFrame(() => {
                 setTimeout(() => {
                     if (this.worldObject) {
                         this.worldObject.win = true;
                     }
-                }, 3000);
+                }, 1000);
             });
         }
     }
@@ -242,11 +253,13 @@ class Endboss extends MovableObject {
                 this.alertSound.muted = true;
                 this.attackSound.muted = true;
                 this.hurtSound.muted = true;
-                this.deadSound.volume = 0.4;
+                this.deadSound.volume = 0.6;
                 this.deadSound.play();
             }
         }
     }
+
+
 }
 
 

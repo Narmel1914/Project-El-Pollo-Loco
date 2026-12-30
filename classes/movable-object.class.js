@@ -1,10 +1,8 @@
 
 /**
- * Description placeholder
- *
- * @class MovableObject
- * @typedef {MovableObject}
+ * Represents the set of mobile Objects
  * @extends {DrawableObject}
+ * @class 
  */
 class MovableObject extends DrawableObject {
 
@@ -35,6 +33,13 @@ class MovableObject extends DrawableObject {
 
     }
 
+    /**
+     * Apply the force of gravity to the object 
+     * by adjusting its vertical position according to its speed and acceleration to dodge enemies or collect Coins.
+     *
+     * @param {void} No parameters.
+     * @return {void} No return value.
+    */
     applyGravity() {
         if (gameState.paused) return;
         this.gravityIntervalId = setInterval(() => {
@@ -47,28 +52,30 @@ class MovableObject extends DrawableObject {
 
         }, 1000 / 25)
     }
-    /** Reference Transmission */
+
+    /** Access the character’s object in the game environment
+    * @returns No return value.
+    */
     setWorld() {
         this.characterObject.worldObject = this;
     }
 
-    /*isAboveGround() {
-        if (!(this instanceof ThrowableObject)) {
-            return true;
-        } else {
-            return this.y < 160;
-        }
-    }*/
+
+    /**
+     * Checks if the object is above the ground based on its y position.
+     *
+     * @param y
+     * @return {boolean} true if the object is above ground, false otherwise
+     */
     isAboveGround() {
         return this.y < 160;
     }
 
 
     /** 
-     USE JSDOC
-      @param {Array} arrParam - ['img/image1.png', img/image2.png', img/image3.png', ...]
-     */
-
+     * Get path image file
+      @param {string} 
+    */
     loadImages(arrParam) {
         //pour pluiseurs images
         arrParam.forEach((path) => {
@@ -76,21 +83,36 @@ class MovableObject extends DrawableObject {
             img.src = path;
             this.imageCache[path] = img;
         });
-
-
     }
+
+
+    /** 
+   * Moves the object to the Right at a predefined speed.
+   *
+   * @return {void} No return value.
+   */
     moveRight() {
         this.otherDirection = false;
         this.x += this.speed;
     }
 
 
+    /** 
+     * Moves the object to the left at a predefined speed.
+     *
+     * @return {void} No return value.
+    */
     moveLeft() {
         this.otherDirection = true;
         this.x = Math.max(this.x - this.speed, 60)
 
     }
 
+    /**
+     * 
+     * Plays the image animation and the cached images 
+     * @param {string} images 
+     */
     playAnimation(images) {
         let i = this.currentImage % images.length;
         let path = images[i];
@@ -99,16 +121,24 @@ class MovableObject extends DrawableObject {
     }
 
 
+    /**
+     * Checks whether the character still has any energy; if not, they die
+     *
+     * @returns {boolean}  true if the energy > 0, false otherwise
+     */
     isDead() {
         return this.energy <= 0;
     }
 
 
+    /**
+     * Checks for collisions between the character and enemies located along the path
+     *
+     * @param {*} otherObject 
+     * @returns {boolean}  true if the otherObject with character , false otherwise
+     */
     isCollidingWith(otherObject) {
-        if (!otherObject) {
-            return false;
-        }
-
+        if (!otherObject) { return false; }
         return (
             this.x < otherObject.x + otherObject.width &&
             this.x + this.width > otherObject.x &&
@@ -118,18 +148,19 @@ class MovableObject extends DrawableObject {
     }
 
 
+    /**
+     * checks whether the character lands on the enemy along the Y-axis whilst jumping
+     *
+     * @param {string} otherObject 
+     * @returns {boolean} true if the otherObject with character , false otherwise
+     */
     isLandingOn(otherObject) {
-        if (!otherObject) {
-            return false;
-        }
-
+        if (!otherObject) { return false; }
         const horizontalOverlap =
             this.x + this.width > otherObject.x &&
             this.x < otherObject.x + otherObject.width;
-
         const previousBottom = this.previousY + this.height;
         const currentBottom = this.y + this.height;
-
         return (
             this.speedY < 0 &&
             horizontalOverlap &&
@@ -138,11 +169,23 @@ class MovableObject extends DrawableObject {
         );
     }
 
+    /**
+     * Calculation of damage to the character
+     *
+     * @param {number} amount 
+     * @returns {number} 
+     */
     takeDamage(amount) {
         this.energy = Math.max(0, this.energy - amount);
         return this.energy;
     }
 
+
+    /**
+     *Checks whether the end boss is hurtes
+     *
+     * @returns {boolean}  true if the Endboss is hurted , false otherwise
+     */
     isHurtEndboss() {
         let timePassed = new Date().getTime() - this.lastEndbossHit;
         timePassed = timePassed / 1000;

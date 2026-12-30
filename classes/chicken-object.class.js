@@ -51,14 +51,10 @@ class Chicken extends MovableObject {
      * @return {void} No return value.
     */
     animate() {
-        // LEFT --> RiGHT moved
         setInterval(() => {
-            //this.moveLeft();
-            if (gameState.paused) return;
+            if (gameState.paused || gameState.ended) return;
             this.moveChickenLeft();
         }, 1000 / 60);
-
-
         setInterval(() => {
             if (this.isDead(this)) {
                 this.playAnimation(this.CHICKEN_DEAD);
@@ -67,7 +63,6 @@ class Chicken extends MovableObject {
                 this.playAnimation(this.CHICKEN_WALKING);
             }
         }, 150);
-
     }
 
     /** the chicken moves from right to left */

@@ -38,7 +38,7 @@
 
 @media screen and (min-width: 901px) {
   body {
-    background-size: min(90vw, 1400px) auto;
+    /*background-size: min(90vw, 1400px) auto;*/
     background-position: center;
     background-repeat: no-repeat;
   }

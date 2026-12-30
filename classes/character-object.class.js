@@ -126,7 +126,7 @@ class CharacterObject extends MovableObject {
         this.ACTION_SOUND.run.loop = true;
         this.ACTION_SOUND.sleep.loop = true;
         Object.values(this.ACTION_SOUND).forEach(sound => {
-            sound.volume = 0.85;
+            sound.volume = 0.03;
             audioManager.register(sound);
         });
     }
@@ -138,16 +138,27 @@ class CharacterObject extends MovableObject {
     animate() {
         if (gameState.paused) return;
         this.animationIntervalId = setInterval(() => {
+            if (this.stopAnimation()) return;
             const keys = this.worldObject.keyboard;
             const onGround = !this.isAboveGround();
             const hurt = this.worldObject.isHurt();
             this.isCharacterDead();
             this.getGameStatus();
             this.getBoottlePosition(keys, onGround);
-            this.getCharacterAction(hurt, keys);
+            this.getCharacterAction(hurt, keys, onGround);
         }, 50);
     }
 
+    stopAnimation() {
+        if (gameState.ended) {
+            this.playActionSound("idle");
+            clearInterval(this.animationIntervalId);
+            clearInterval(this.gravityIntervalId);
+            return true;
+        }
+
+        return false;
+    }
 
     /** checks whether the character exists and plays a song*/
     isCharacterDead() {
@@ -196,7 +207,7 @@ class CharacterObject extends MovableObject {
      * @param { boolean} hurt Check whether the character is  hurted
      * @param {string} keys Receive keyboard arrow key inputs
      */
-    getCharacterAction(hurt, keys) {
+    getCharacterAction(hurt, keys, onGround) {
         if (hurt || !onGround || keys.RIGHT || keys.LEFT || keys.SPACE) {
             this.idleSince = Date.now();
         }
@@ -233,7 +244,7 @@ class CharacterObject extends MovableObject {
         if (this.currentSoundAction === action) return;
         const previousSound = this.ACTION_SOUND[this.currentSoundAction];
         const sound = this.ACTION_SOUND[action];
-        getSound(previousSound, sound);
+        this.getSound(previousSound, sound, action);
 
     }
 
@@ -242,7 +253,7 @@ class CharacterObject extends MovableObject {
      * @param {void} previousSound  previous recorded song
      * @param {void} sound currentime recorded song
      */
-    getSound(previousSound, sound) {
+    getSound(previousSound, sound, action) {
         if (previousSound?.loop) {
             previousSound.pause();
             previousSound.currentTime = 0;
@@ -250,6 +261,8 @@ class CharacterObject extends MovableObject {
         this.currentSoundAction = action;
         if (!sound) return;
         sound.currentTime = 0;
-        sound.play();
+        sound.play().catch(error => {
+            console.error(`Impossible de jouer le son "${action}" :`, error);
+        });
     }
 }

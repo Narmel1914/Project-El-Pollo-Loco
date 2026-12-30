@@ -47,7 +47,7 @@ class CoinObject extends MovableObject {
      */
     animate() {
         setInterval(() => {
-            if (gameState.paused) return;
+            if (gameState.paused || gameState.ended) return;
             this.playAnimation(this.COIN_IMAGES);
         }, 300);
     }

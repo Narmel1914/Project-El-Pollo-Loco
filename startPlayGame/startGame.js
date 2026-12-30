@@ -1,4 +1,4 @@
-const gameState = { paused: false };
+const gameState = { paused: false, ended: false };
 let gameHasStarted = false;
 
 
@@ -106,6 +106,14 @@ function openPlayGame(event) {
             }
         } catch (error) {
             console.error("Impossible de passer en plein écran :", error);
+        } finally {
+            gameCanvas.focus({ preventScroll: true });
+        }
+    });
+
+    fullscreenButton.addEventListener("keydown", event => {
+        if (event.code === "Space") {
+            event.preventDefault();
         }
     });
     init(gameCanvas);
@@ -207,11 +215,8 @@ function playGameMusic(event) {
         event.stopPropagation();
     }
     if (musicStartGame.paused) {
-        musicStartGame.volume = 0.15;
-
-        musicStartGame.play().catch(error => {
-            console.error("Unable to play the game's music:", error);
-        });
+        musicStartGame.volume = 0.01;
+        musicStartGame.play();
     }
 }
 

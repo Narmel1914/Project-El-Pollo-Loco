@@ -106,13 +106,19 @@ class WorldObject {
         try {
             // Toujours initialer le contexte: clearRect() Method JS
             this.ctx.clearRect(0, 0, this.gameCanvas.width, this.gameCanvas.height);
-            this.renderer.updateCamera();
-            this.updateChickenMovements();
-            this.checkStompCollisions();
-            this.checkEnemyContactCollisions();
-            this.checkCollectibles();
-            this.handleBottleThrowInput();
-            this.checkBottleHitsEndboss();
+            if (!gameState.ended) {
+                this.renderer.updateCamera();
+                this.updateChickenMovements();
+                this.checkStompCollisions();
+                this.checkEnemyContactCollisions();
+                this.checkCollectibles();
+                this.handleBottleThrowInput();
+                this.checkBottleHitsEndboss();
+
+                this.throwwableObject = this.throwwableObject.filter(
+                    bottle => !bottle.removeFromWorld
+                );
+            }
             this.renderer.drawBackgrounds();
             this.renderer.addToMap(this.healthBarObject, 0);
             this.renderer.addToMap(this.coinBarObject, 0);

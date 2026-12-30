@@ -69,14 +69,14 @@ class ThrowableObject extends MovableObject {
         this.applyGravity();
 
         this.movementIntervalId = setInterval(() => {
-            if (gameState.paused) return;
+            if (gameState.paused || gameState.ended) return;
             if (!this.splashStarted) {
                 this.x += this.speed * this.direction;
             }
         }, 50);
 
         this.animationIntervalId = setInterval(() => {
-            if (gameState.paused) return;
+            if (gameState.paused || gameState.ended) return;
             if (this.splashStarted) {
                 this.playAnimation(this.BOTTLE_IMAGES_SPLASH);
                 this.splashFramesPlayed++;

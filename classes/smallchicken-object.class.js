@@ -42,7 +42,7 @@ class ChickenSmall extends MovableObject {
      */
     animate() {
         setInterval(() => {
-            if (gameState.paused) return;
+            if (gameState.paused || gameState.ended) return;
             this.moveLeft();
         }, 1000 / 60);
 
