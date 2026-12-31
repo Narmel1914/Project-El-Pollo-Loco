@@ -1,9 +1,9 @@
 /**
  * This class describes the `StatusCoinBarObject` object,
  * which tracks the progress of Coin collection.
- *
- * @class StatusCoinBarObject
  * @extends {DrawableObject}
+ * @class 
+ *
  */
 class StatusCoinBarObject extends DrawableObject {
 
@@ -46,7 +46,7 @@ class StatusCoinBarObject extends DrawableObject {
     /**
     * Constructor for initializing the Coinbar class.
     *
-    * @param {void} No parameters.
+    * @param {object} moveableOject Take all 
     * @return {void} No return value.
     */
     constructor(movableObject) {

@@ -1,9 +1,9 @@
 /**
- * This class describes the `StatusHealthBarObject` object,
- * which tracks the progress of Coin collection.
- *
- * @class ThrowableObject
- * @extends {ThrowableObject}
+ * This class describes the `ThrowableObject` object,
+ * towards the final enemy, the Endboss
+
+ *@extends {ThrowableObject}
+ *@class 
  */
 class ThrowableObject extends MovableObject {
 

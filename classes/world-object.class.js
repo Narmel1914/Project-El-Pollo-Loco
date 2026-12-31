@@ -30,62 +30,91 @@ class WorldObject {
     ctx;
 
 
-
     /**
      * Creates an instance of WorldObject.
-     * //we can pass more parameters to the constructor if needed here,
-     * @constructor
-     * @param {*}  gameCanvas  
+     * 
+     * gameCanvas represents the entire game space, including the character, cloud, bootlle, Coin and the enemies
+     * @param {object} gameCanvas  gameCanvas
      * @param {boolean} keyboard 
      */
     constructor(gameCanvas, keyboard) {
+
         this.gameCanvas = gameCanvas;
         this.ctx = gameCanvas.getContext("2d");
 
         this.setLostImage();
         this.setWinImage();
-
-        this.keyboard = keyboard; // conservation de la reference keyboard
+        this.keyboard = keyboard;
         this.renderer = new WorldRenderer(this);
+        this.statusBarObj();
+        this.leftPosition();
+        this.collectibleObject();
+        this.setMoreCloud();
+        this.setChickenStartPositions()
+        this.setWorld();
+        this.draw();
+    }
+    /** Creating status bar instances
+     * @returns No retuns Value
+     */
+    statusBarObj() {
         this.healthBarObject = new StatusHealthBarObject(this.characterObject);
         this.coinBarObject = new StatusCoinBarObject(this.characterObject);
 
-
         this.bottleBarObject = new StatusBootleBarObject(this.characterObject);
         this.endbossHealthBarObject = new EndbossHealthbar();
+    }
 
-        const left = 2;
-        //const right = 10;
-        this.healthBarObject.x = left;
-        this.coinBarObject.x = left;
-        this.bottleBarObject.x = left;
-        //this.endbossHealthBarObject.x = right;
-
+    /** Check that the coins and
+     * bottles belong  to the different 
+     * categories CoinObject und SalsaBottleObject
+     * 
+     * @returns No Return Value
+     */
+    collectibleObject() {
         this.totalCoins = this.level.collectibles.filter(
             item => item instanceof CoinObject
         ).length;
         this.totalBottles = this.level.collectibles.filter(
             item => item instanceof SalsaBottleObject
         ).length;
-
-        this.setMoreCloud();
-        this.setChickenStartPositions()
-        this.setWorld();
-        this.draw(); // Call the draw method to render the objects on the canvas
-
-
     }
+
+    /** 
+     * Align all status bars to the left on gameCanvas
+     * @returns No Return Value
+     */
+    leftPosition() {
+        const left = 2;
+        this.healthBarObject.x = left;
+        this.coinBarObject.x = left;
+        this.bottleBarObject.x = left;
+    }
+
+    /**  
+     * Build Lost Image on the game world
+     * @returns No Return Value
+    */
     setLostImage() {
         this.youLostImage = new Image();
         this.youLostImage.src =
             "img_pollo_locco/img/You won, you lost/Game Over.png";
     }
+
+    /**  
+     * Build Win Image on the game world
+     * @returns No Return Value
+    */
     setWinImage() {
         this.youWinImage = new Image();
         this.youWinImage.src =
             "img_pollo_locco/img/You won, you lost/You Win A.png";
     }
-    /** Reference Transmission */
+
+    /**  
+     * Build the game world
+     * @returns No Return Value
+    */
     setWorld() {
         this.characterObject.worldObject = this;
         this.level.enemyObject.forEach(enemy => {
@@ -94,74 +123,83 @@ class WorldObject {
             }
         });
     }
+
     /**
-    * Draws the game elements on the canvas.
-    *
+    * Draws the game elements on the gameCanvas.
+    * @returns No Return Value
     */
     draw() {
-        if (gameState.paused) {
-            requestAnimationFrame(() => this.draw());
-            return;
-        }
+        this.gameStatusPaused();
         try {
-            // Toujours initialer le contexte: clearRect() Method JS
             this.ctx.clearRect(0, 0, this.gameCanvas.width, this.gameCanvas.height);
-            if (!gameState.ended) {
-                this.renderer.updateCamera();
-                this.updateChickenMovements();
-                this.checkStompCollisions();
-                this.checkEnemyContactCollisions();
-                this.checkCollectibles();
-                this.handleBottleThrowInput();
-                this.checkBottleHitsEndboss();
-
-                this.throwwableObject = this.throwwableObject.filter(
-                    bottle => !bottle.removeFromWorld
-                );
-            }
-            this.renderer.drawBackgrounds();
-            this.renderer.addToMap(this.healthBarObject, 0);
-            this.renderer.addToMap(this.coinBarObject, 0);
-            this.renderer.addToMap(this.bottleBarObject, 0);
-            this.renderer.addToMap(this.endbossHealthBarObject, 0);
-
-            if (!this.characterObject.isDead()) {
-                this.renderer.addToMap(this.characterObject);
-            }
-
-            this.renderer.addObjectsToMap(this.level.collectibles);
-            this.renderer.addObjectsToMap(this.level.enemyObject);
-            this.renderer.addObjectsToMap(this.level.cloudsObject, this.cloudParallax);
-            this.throwwableObject = this.throwwableObject.filter(
-                bottle => !bottle.removeFromWorld
-            );
-            this.renderer.addObjectsToMap(this.throwwableObject);
-
-
+            this.gameStatusEnd();
+            this.showRendererToMap();
             let self = this;
-            /*if (this.gameOver) {
-                this.drawEndScreen(this.youLostImage);
-            } else if (this.win) {
-                this.drawEndScreen(this.youWinImage);
-            }*/
-
             this.getEndScreenGame();
-            if (this.gameOver || this.win) {
-                const restartButton = document.getElementById("restart-game");
-
-                if (restartButton) {
-                    restartButton.hidden = false;
-                }
-            }
-            requestAnimationFrame(function () {
-                self.draw();
-            });
+            this.restartButton();
+            requestAnimationFrame(() => self.draw());
         } catch (error) {
             console.warn("Error occurred while drawing on canvas:", error);
             console.log(" Could not load CharacterObject image:", this.characterObject.img.src);
         }
     }
+    gameStatusPaused() {
+        if (gameState.paused) {
+            requestAnimationFrame(() => this.draw());
+            return;
+        }
+    };
+    restartButton() {
+        const restartButton = document.getElementById("restart-game");
+        if (this.gameOver || this.win) {
+            if (restartButton) {
+                restartButton.hidden = false;
+            }
+        }
+
+    }
+    showRendererToMap() {
+
+        this.renderer.drawBackgrounds();
+        this.renderer.addToMap(this.healthBarObject, 0);
+        this.renderer.addToMap(this.coinBarObject, 0);
+        this.renderer.addToMap(this.bottleBarObject, 0);
+
+        this.renderer.addToMap(this.endbossHealthBarObject, 0);
+        if (!this.characterObject.isDead()) {
+            this.renderer.addToMap(this.characterObject);
+        }
+
+        this.renderer.addObjectsToMap(this.level.collectibles);
+        this.renderer.addObjectsToMap(this.level.enemyObject);
+        this.renderer.addObjectsToMap(this.level.cloudsObject, this.cloudParallax);
+
+        this.throwwableObject = this.throwwableObject.filter(
+            bottle => !bottle.removeFromWorld
+        );
+        this.renderer.addObjectsToMap(this.throwwableObject);
+
+    }
+    gameStatusEnd() {
+
+        if (!gameState.ended) {
+            this.renderer.updateCamera();
+            this.updateChickenMovements();
+            this.checkStompCollisions();
+
+            this.checkEnemyContactCollisions();
+            this.checkCollectibles();
+            this.handleBottleThrowInput();
+            this.checkBottleHitsEndboss();
+
+            this.throwwableObject = this.throwwableObject.filter(
+                bottle => !bottle.removeFromWorld
+            );
+        }
+    }
+
     getEndScreenGame() {
+
         if ((this.gameOver || this.win) && !this.endScreenShown) {
             const overlay = document.getElementById("end-screen");
             const image = overlay.querySelector("#end-screen-image");
@@ -179,7 +217,9 @@ class WorldObject {
             this.endScreenShown = true;
         }
     }
+
     setMoreCloud() {
+
         const cameraTravel = this.levelWidth - this.gameCanvas.width;
         const lastCloudX =
             this.gameCanvas.width + cameraTravel * this.cloudParallax + 300;
@@ -189,8 +229,9 @@ class WorldObject {
             this.level.cloudsObject.push(new CloudObject(x, y));
         }
     }
+
     drawEndScreen(image) {
-        // Attend que l'image soit chargée avant de la dessiner.
+
         if (!image.complete || image.naturalWidth === 0) {
             return;
         }
@@ -208,8 +249,8 @@ class WorldObject {
         this.ctx.drawImage(image, x, y, width, height);
     }
 
-
     checkStompCollisions() {
+
         const player = this.characterObject;
 
         for (const enemy of this.level.enemyObject) {
@@ -229,13 +270,13 @@ class WorldObject {
 
 
     handleStompCollision(player, enemy) {
+
         if (enemy.isDead()) {
             return;
         }
 
         enemy.energy = 0;
         enemy.speed = 0;
-
         setTimeout(() => {
             this.level.enemyObject = this.level.enemyObject.filter(item => item !== enemy);
         }, 500);
@@ -246,6 +287,7 @@ class WorldObject {
 
 
     hit(player) {
+
         if (this.gameOver || player.isDead()) {
             return player.energy;
         }
@@ -264,36 +306,20 @@ class WorldObject {
 
 
     checkEnemyContactCollisions() {
+
         const player = this.characterObject;
-
-        if (player.isDead()) {
-            return;
-        }
-
+        if (player.isDead()) return;
         const now = Date.now();
 
         for (const enemy of this.level.enemyObject) {
-            const isChicken =
-                enemy instanceof Chicken || enemy instanceof ChickenSmall;
-
-            if (!isChicken || enemy.isDead()) {
-                continue;
-            }
-
-            if (!player.isCollidingWith(enemy)) {
-                continue;
-            }
-
-            if (now - this.lastChickenDamageAt < 200) {
-                continue;
-            }
+            const isChicken = enemy instanceof Chicken || enemy instanceof ChickenSmall;
+            if (!isChicken || enemy.isDead()) continue;
+            if (!player.isCollidingWith(enemy)) continue;
+            if (now - this.lastChickenDamageAt < 200) continue;
             this.hit(player);
             this.lastChickenDamageAt = now;
             this.healthBarObject.setPercentage(player.energy);
-
-            if (this.gameOver || player.isDead()) {
-                return;
-            }
+            if (this.gameOver || player.isDead()) return;
         }
     }
 
@@ -301,14 +327,15 @@ class WorldObject {
     checkCollectibles() {
         const player = this.characterObject;
         const collectibles = this.level.collectibles;
+        const item = 0;
+        this.playerColliding(player, collectibles, item);
+    }
+
+    playerColliding(player, collectibles, item) {
 
         for (let i = collectibles.length - 1; i >= 0; i--) {
-            const item = collectibles[i];
-
-            if (!player.isCollidingWith(item)) {
-                continue;
-            }
-
+            item = collectibles[i];
+            if (!player.isCollidingWith(item)) { continue; }
             if (item instanceof CoinObject) {
                 this.coinCount++;
                 this.coinBarObject.setPercentage(
@@ -319,17 +346,9 @@ class WorldObject {
                 this.bottleBarObject.setPercentage(
                     Math.round((this.bottleCount / this.totalBottles) * 100)
                 );
-            } else {
-                continue;
-            }
-
-            //console.log("coinCount:", this.coinCount);
-            //console.log("bottleCount:", this.bottleCount);
-
+            } else { continue; }
             collectibles.splice(i, 1);
         }
-
-
     }
 
 
@@ -339,6 +358,7 @@ class WorldObject {
 
 
     isHurt() {
+
         let timePassed = new Date() - this.lastHit;
         return this.lastHit > 0 && timePassed < 1500;
     }
@@ -355,16 +375,17 @@ class WorldObject {
         });
     }
 
+
     updateChickenMovements() {
+
         const playerRight = this.characterObject.x + this.characterObject.width;
 
         this.level.enemyObject.forEach(chicken => {
             if (!(chicken instanceof Chicken)) return;
 
             if (!chicken.hasStartedMoving) {
+
                 const distance = chicken.x - playerRight;
-
-
                 if (distance <= 0 || distance >= 200) return;
 
                 chicken.hasStartedMoving = true;
@@ -373,6 +394,7 @@ class WorldObject {
             chicken.moveChickenLeft();
         });
     }
+
 
     /**
      * A function that checks the time passed since the last attack to determine if enough time has elapsed.
@@ -394,7 +416,10 @@ class WorldObject {
         if (!justPressed || this.gameOver || this.win || this.bottleCount <= 0) {
             return;
         }
+        this.playerThrowBoottle();
 
+    }
+    playerThrowBoottle() {
         const player = this.characterObject;
         const direction = player.otherDirection ? -1 : 1;
         const x = direction === 1 ? player.x + player.width : player.x - 60;
@@ -409,12 +434,17 @@ class WorldObject {
     }
 
     checkBottleHitsEndboss() {
+
         const boss = this.level.enemyObject.find(enemy => enemy instanceof Endboss);
 
         if (!boss || boss.isDead()) {
             return;
         }
+        this.defeatedBoss(boss);
 
+    }
+
+    defeatedBoss(boss) {
         for (const bottle of this.throwwableObject) {
             if (bottle.hasHitBoss || !bottle.isCollidingWith(boss)) {
                 continue;

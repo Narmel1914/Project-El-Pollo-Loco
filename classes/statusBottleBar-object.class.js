@@ -1,9 +1,8 @@
 /**
  *  This class describes the `StatusBootleBarObject` object,
  * which tracks the progress of Bootle collection.
- *
- * @class EndbossHealthbar
  * @extends {MovableObject}
+ * @class 
  */
 class StatusBootleBarObject extends DrawableObject {
 
@@ -46,8 +45,6 @@ class StatusBootleBarObject extends DrawableObject {
 
     /**
     * Constructor for initializing the statusBootleBar class.
-    *
-    * @param {void} No parameters.
     * @return {void} No return value.
     */
     constructor(movableObject) {
@@ -76,7 +73,6 @@ class StatusBootleBarObject extends DrawableObject {
     /**
      * Determines the image index based on the percentage value.
      *
-     * @param {void} No parameters.
      * @return {number} The image index calculated.
      */
     resolveImageIndex() {

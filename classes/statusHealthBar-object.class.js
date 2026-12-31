@@ -2,8 +2,8 @@
  * This class describes the `StatusHealthBarObject` object,
  * which tracks the progress of Coin collection.
  *
- * @class StatusCoinBarObject
  * @extends {DrawableObject}
+ * @class 
  */
 class StatusHealthBarObject extends DrawableObject {
 
@@ -73,7 +73,7 @@ class StatusHealthBarObject extends DrawableObject {
     }
 
     /**
-     *  Improving image index 
+     * Improving image index 
      * resolution by reducing the percentage of energy
      *
      * @returns {void} 
