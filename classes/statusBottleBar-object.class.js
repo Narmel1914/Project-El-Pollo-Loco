@@ -1,3 +1,10 @@
+/**
+ *  This class describes the `StatusBootleBarObject` object,
+ * which tracks the progress of Bootle collection.
+ *
+ * @class EndbossHealthbar
+ * @extends {MovableObject}
+ */
 class StatusBootleBarObject extends DrawableObject {
 
     BOTTLE_BAR_IMAGES_BLUE = [
@@ -28,9 +35,17 @@ class StatusBootleBarObject extends DrawableObject {
 
     ];
     movableObject;  // reference Object
-    percentage = 100;
+
     /**
-    * Constructor for initializing the Coinbar class.
+     *  The percentage indicates the total number of energy items the character possesses. 
+     * And for Chicken and Bottle, the quantities collected
+     *
+     * @type {number}
+     */
+    percentage = 100;
+
+    /**
+    * Constructor for initializing the statusBootleBar class.
     *
     * @param {void} No parameters.
     * @return {void} No return value.
@@ -79,6 +94,4 @@ class StatusBootleBarObject extends DrawableObject {
             return 0;
         }
     }
-    //console.log("resolveImageInde", this.resolveImageIndex );
-
 }

@@ -1,3 +1,10 @@
+/**
+ * This class describes the `StatusHealthBarObject` object,
+ * which tracks the progress of Coin collection.
+ *
+ * @class StatusCoinBarObject
+ * @extends {DrawableObject}
+ */
 class StatusHealthBarObject extends DrawableObject {
 
     STATUS_BAR_IMAGES_BLUE = [
@@ -28,6 +35,12 @@ class StatusHealthBarObject extends DrawableObject {
 
     ];
     movableObject;  // reference Object
+    /**
+     *  The percentage indicates the total number of energy items the character possesses. 
+     * And for Chicken and Bottle, the quantities collected
+     *
+    * @type {number}
+    */
     percentage = 100;
     constructor(movableObject) {
         super();
@@ -39,17 +52,17 @@ class StatusHealthBarObject extends DrawableObject {
         this.movableObject.loadImages(this.STATUS_BAR_IMAGES_BLUE);
         this.update();
         this.setPercentage(100);
-        //let imagePath = this.setPercentage(this.percentage);
-        //this.img = this.imageCache[imagePath]
     }
-    // lit l’énergie du personnage via la référence this.movableObject.
+
+    /** Reads the character’s energy via the reference. */
     update() {
         this.setPercentage(this.movableObject.energy);
     }
 
-    /** Description placeholder
-     * @function(): retourne le pourcentage d'energie  fournie
-     * @param: integer
+    /**
+     *  Returns the percentage of energy supplied
+     *
+     * @param {integer} percentage 
      */
     setPercentage(percentage) {
         this.percentage = Math.max(0, Math.min(100, percentage));
@@ -59,10 +72,13 @@ class StatusHealthBarObject extends DrawableObject {
         this.img = this.movableObject.imageCache[imagePath];
     }
 
+    /**
+     *  Improving image index 
+     * resolution by reducing the percentage of energy
+     *
+     * @returns {void} 
+     */
     resolveImageIndex() {
         return Math.floor(this.percentage / 20);
     }
-
-    //console.log("resolveImageInde", this.resolveImageIndex );
-
-}
+} 

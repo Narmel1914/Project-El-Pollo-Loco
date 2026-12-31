@@ -210,7 +210,6 @@ function bindMobileControls(dialog) {
     });
 }
 function playGameMusic(event) {
-
     if (event) {
         event.stopPropagation();
     }
@@ -222,30 +221,25 @@ function playGameMusic(event) {
 
 
 function getStart() {
-
     const startButton = document.getElementById("start-game");
     startButton.hidden = true;
 }
 
 
 function getOptions() {
-
     const optionsButton = document.getElementById("option-game");
     optionsButton.hidden = true;
 }
 
 
 function getEventMuteButton(dialog) {
-
     const muteButton = dialog.querySelector("#mute-game");
     updateMuteButton(muteButton);
     muteSong(muteButton);
-
 }
 
 
 function muteSong(muteButton) {
-
     muteButton.addEventListener("click", (event) => {
         if (event.detail === 0) return;
         const nextMuted = !musicStartGame.muted;
@@ -257,19 +251,16 @@ function muteSong(muteButton) {
         }
         updateMuteButton(muteButton);
     });
-
 }
 
 
 watchMobileOrientation();
 function watchMobileOrientation() {
     const message = document.getElementById("portrait-warning");
-
     if (!message) {
         console.error("L'avertissement d'orientation est absent de index.html.");
         return;
     }
-
     const landscape = window.matchMedia("(orientation: landscape)");
     const coarsePointer = window.matchMedia("(pointer: coarse)");
     let dismissed = false;
@@ -280,7 +271,6 @@ function watchMobileOrientation() {
 
         message.hidden = !(isMobile && landscape.matches && !dismissed);
     }
-
     message.addEventListener("click", () => {
         dismissed = true;
         message.hidden = true;
@@ -292,7 +282,6 @@ function watchMobileOrientation() {
         updateMessage();
     });
     coarsePointer.addEventListener("change", updateMessage);
-
     updateMessage();
 }
 

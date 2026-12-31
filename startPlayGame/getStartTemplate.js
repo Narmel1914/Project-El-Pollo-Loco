@@ -16,7 +16,7 @@ function getStartTemplate() {
                
             </div>
             <div id="game-options-overlay" hidden></div>
-            <canvas id="game-canvas"  tabindex="0"  width="720" height="480"></canvas>
+            <canvas id="game-canvas" tabindex="0"  width="720" height="480"></canvas>
             <div id="end-screen" class="end-screen" hidden>
                 <div class="end-screen-card">
                     <img id="end-screen-image" class="end-screen-image" alt="">

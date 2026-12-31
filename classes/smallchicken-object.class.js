@@ -1,3 +1,9 @@
+/**
+ * This class describes the ChickenSmall enemy
+ *
+ * @class ChickenSmall
+ * @extends {MovableObject}
+ */
 class ChickenSmall extends MovableObject {
     offset = {
         top: 0,

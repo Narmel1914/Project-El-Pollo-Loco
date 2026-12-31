@@ -5,12 +5,6 @@
  * @class 
  */
 class MovableObject extends DrawableObject {
-
-    /**
-     * Description placeholder
-     *
-     * @type {number}
-     */
     speed = 0.15;
     speedY = 0;
     acceleration = 1;
@@ -19,9 +13,8 @@ class MovableObject extends DrawableObject {
     energy = 100
     gravityIntervalId;
 
-
     /**
-     * Creates an instance of MovableObject.
+     * Constructor for initializing the MoveableObject class..
      *
      * @constructor
      */
@@ -35,8 +28,8 @@ class MovableObject extends DrawableObject {
 
     /**
      * Apply the force of gravity to the object 
-     * by adjusting its vertical position according to its speed and acceleration to dodge enemies or collect Coins.
-     *
+     * by adjusting its vertical position according to
+     *  its speed and acceleration to dodge enemies or collect Coins.
      * @param {void} No parameters.
      * @return {void} No return value.
     */
@@ -49,8 +42,7 @@ class MovableObject extends DrawableObject {
                 this.y -= this.speedY;
                 this.speedY -= this.acceleration;
             }
-
-        }, 1000 / 25)
+        }, 1000 / 25);
     }
 
     /** Access the character’s object in the game environment
@@ -59,7 +51,6 @@ class MovableObject extends DrawableObject {
     setWorld() {
         this.characterObject.worldObject = this;
     }
-
 
     /**
      * Checks if the object is above the ground based on its y position.
@@ -70,7 +61,6 @@ class MovableObject extends DrawableObject {
     isAboveGround() {
         return this.y < 160;
     }
-
 
     /** 
      * Get path image file
@@ -85,7 +75,6 @@ class MovableObject extends DrawableObject {
         });
     }
 
-
     /** 
    * Moves the object to the Right at a predefined speed.
    *
@@ -95,7 +84,6 @@ class MovableObject extends DrawableObject {
         this.otherDirection = false;
         this.x += this.speed;
     }
-
 
     /** 
      * Moves the object to the left at a predefined speed.
@@ -120,7 +108,6 @@ class MovableObject extends DrawableObject {
         this.currentImage += 1;
     }
 
-
     /**
      * Checks whether the character still has any energy; if not, they die
      *
@@ -130,11 +117,10 @@ class MovableObject extends DrawableObject {
         return this.energy <= 0;
     }
 
-
     /**
      * Checks for collisions between the character and enemies located along the path
      *
-     * @param {*} otherObject 
+     * @param {number} otherObject 
      * @returns {boolean}  true if the otherObject with character , false otherwise
      */
     isCollidingWith(otherObject) {
@@ -172,14 +158,13 @@ class MovableObject extends DrawableObject {
     /**
      * Calculation of damage to the character
      *
-     * @param {number} amount 
+     * @param {number} amount The amount of damage taken by the character 
      * @returns {number} 
      */
     takeDamage(amount) {
         this.energy = Math.max(0, this.energy - amount);
         return this.energy;
     }
-
 
     /**
      *Checks whether the end boss is hurtes
@@ -191,6 +176,4 @@ class MovableObject extends DrawableObject {
         timePassed = timePassed / 1000;
         return timePassed < 1.5;
     }
-
-
-}
+} 

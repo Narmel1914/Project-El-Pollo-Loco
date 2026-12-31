@@ -1,8 +1,9 @@
 /**
- * Description placeholder
+ * This class describes the `StatusHealthBarObject` object,
+ * which tracks the progress of Coin collection.
  *
  * @class ThrowableObject
- * @typedef {ThrowableObject}
+ * @extends {ThrowableObject}
  */
 class ThrowableObject extends MovableObject {
 
@@ -12,7 +13,6 @@ class ThrowableObject extends MovableObject {
         left: 10,
         right: 10
     };
-
     BOTTLE_IMAGES_ROTATION = [
         "img_pollo_locco/img/6_salsa_bottle/bottle_rotation/1_bottle_rotation.png",
         "img_pollo_locco/img/6_salsa_bottle/bottle_rotation/2_bottle_rotation.png",
@@ -39,8 +39,9 @@ class ThrowableObject extends MovableObject {
     /**
      * Initializes a ThrowableObject with the specified x and y coordinates.
      *
-     * @param {number} x - The x-coordinate of the ThrowableObject.
-     * @param {number} y - The y-coordinate of the ThrowableObject.
+     * @param {number} x The x-coordinate of the ThrowableObject.
+     * @param {number} y The y-coordinate of the ThrowableObject.
+     * @param {string} direction Aim at the end boss so that the bottles hit it .
      * @return {void} No return value.
      */
     constructor(x, y, direction) {
@@ -67,47 +68,54 @@ class ThrowableObject extends MovableObject {
     throwBottle() {
         this.speedY = 25;
         this.applyGravity();
-
-        this.movementIntervalId = setInterval(() => {
-            if (gameState.paused || gameState.ended) return;
-            if (!this.splashStarted) {
-                this.x += this.speed * this.direction;
-            }
-        }, 50);
-
+        this.movementIntervalId = this.setInterval_50();
         this.animationIntervalId = setInterval(() => {
             if (gameState.paused || gameState.ended) return;
-            if (this.splashStarted) {
-                this.playAnimation(this.BOTTLE_IMAGES_SPLASH);
-                this.splashFramesPlayed++;
-
-                if (this.splashFramesPlayed >= this.BOTTLE_IMAGES_SPLASH.length) {
-                    clearInterval(this.animationIntervalId);
-                    this.removeFromWorld = true;
-                }
-                return;
-            }
-
+            this.splashLaunched();
             if (this.y >= 400 || this.bottleHitEnemy) {
-                this.splashStarted = true;
-                this.speedY = 0;
-                this.speed = 0;
-                clearInterval(this.movementIntervalId);
-                clearInterval(this.gravityIntervalId);
-                this.playAnimation(this.BOTTLE_IMAGES_SPLASH);
-                this.splashFramesPlayed = 1;
-                if (this.splashSound.played.length === 0) {
-                    this.splashSound.play().catch(error => {
-                        console.error("Impossible de jouer le son de bouteille :", error);
-                    });
-                }
+                this.setInterval_100();
             } else {
                 this.playAnimation(this.BOTTLE_IMAGES_ROTATION);
             }
         }, 100);
     }
     // Keyboard braucht Taste "d", Space et fleche de direction doivent etre toujours fonctionnnelle
-
+    setInterval_100() {
+        this.splashStarted = true;
+        this.speedY = 0;
+        this.speed = 0;
+        clearInterval(this.movementIntervalId);
+        clearInterval(this.gravityIntervalId);
+        this.playAnimation(this.BOTTLE_IMAGES_SPLASH);
+        this.splashFramesPlayed = 1;
+        if (this.splashSound.played.length === 0) {
+            this.splashSound.play().catch(error => {
+                console.error("Impossible de jouer le son de bouteille :", error);
+            });
+        }
+    }
     // le monde  a besoin d'un tableau pour les object detruit
-
+    setInterval_50() {
+        setInterval(() => {
+            if (gameState.paused || gameState.ended) return;
+            if (!this.splashStarted) {
+                this.x += this.speed * this.direction;
+            }
+        }, 50)
+    }
+    /** 
+     * Launch of the bottles
+     * @returns {void} No return Value
+     */
+    splashLaunched() {
+        if (this.splashStarted) {
+            this.playAnimation(this.BOTTLE_IMAGES_SPLASH);
+            this.splashFramesPlayed++;
+            if (this.splashFramesPlayed >= this.BOTTLE_IMAGES_SPLASH.length) {
+                clearInterval(this.animationIntervalId);
+                this.removeFromWorld = true;
+            }
+            return;
+        }
+    }
 }

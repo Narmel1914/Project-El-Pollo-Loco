@@ -1,3 +1,8 @@
+/**
+ * A drawable object derived from mobile objects
+ * @extends {DrawableObject}
+ * @class 
+ */
 class SalsaBottleObject extends MovableObject {
 
     BOTTLE_ON_GROUND_IMAGE = [
@@ -5,7 +10,6 @@ class SalsaBottleObject extends MovableObject {
         "img_pollo_locco/img/6_salsa_bottle/2_salsa_bottle_on_ground.png"
 
     ];
-
 
     offset = {
         top: 10,

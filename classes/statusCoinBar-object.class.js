@@ -1,3 +1,10 @@
+/**
+ * This class describes the `StatusCoinBarObject` object,
+ * which tracks the progress of Coin collection.
+ *
+ * @class StatusCoinBarObject
+ * @extends {DrawableObject}
+ */
 class StatusCoinBarObject extends DrawableObject {
 
     COIN_BAR_IMAGES_BLUE = [
@@ -27,7 +34,14 @@ class StatusCoinBarObject extends DrawableObject {
         "img_pollo_locco/img/7_statusbars/1_statusbar/1_statusbar_coin/green/100.png"
 
     ];
-    movableObject;  // reference Object
+    movableObject;  // Reference Object
+
+    /**
+     *  The percentage indicates the total number of energy items the character possesses. 
+     * And for Chicken and Bottle, the quantities collected
+     *
+     * @type {number}
+     */
     percentage = 100;
     /**
     * Constructor for initializing the Coinbar class.

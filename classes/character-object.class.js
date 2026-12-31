@@ -149,6 +149,11 @@ class CharacterObject extends MovableObject {
         }, 50);
     }
 
+    /**
+     *  stops the character’s sound when the game ends
+     *
+     * @returns {boolean} 
+     */
     stopAnimation() {
         if (gameState.ended) {
             this.playActionSound("idle");

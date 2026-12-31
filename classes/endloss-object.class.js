@@ -1,5 +1,5 @@
 /**
- This class describes the final enemy
+ * This class describes the final enemy
  *
  * @extends {MovableObject}
  *@class
